@@ -1,0 +1,23 @@
+<body>
+    <!--Utilisation du mécanimes des "partials" de Mustache pour importer le header qui sera commun à toutes les pages -->
+    {{>header}}
+    <div class="container">
+        <main class="row">
+            <div class="card col-md">
+                <img src="public/img/polytech-nantes.jpg" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Admin panel</h5>
+                    <p class="card-text">This is where you should change admin stufs.</p>
+                    <a href="/" class="btn btn-primary">Back to Homepage</a>
+                </div>
+            </div>
+            <div class="card col-md">
+                <div class="card-body">
+                    <h5 class="card-title">Another panel</h5>
+                    <p class="card-text">You can add more panels !!!</p>
+                </div>
+        </main>
+    </div>
+    <!--Utilisation du mécanimes des "partials" de Mustache pour importer le footer qui sera commun à toutes les pages -->
+    {{>footer}}
+</body>

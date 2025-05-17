@@ -1,0 +1,33 @@
+html, body{
+    height: 100%;
+}
+
+#login, #unauthorized{
+    height: 100%;
+    align-content: center;
+}
+
+#unauthorized .card{
+    height : 12em;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+#login .card{
+    height : 22em;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.container {
+    margin-bottom: 0.5em;
+}
+
+#selection, #albums{
+    height: 20em;
+}
+
+.footer {
+    background-color: #f5f5f5;
+    text-align: center;
+  }
