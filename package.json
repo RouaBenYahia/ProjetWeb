@@ -18,5 +18,16 @@
     "browser-sync": "^3.0.2",
     "nodemon": "^3.1.1",
     "npm-run-all": "^4.1.5"
-  }
+  },
+  "name": "projet",
+  "version": "1.0.0",
+  "description": "Ce projet est un exemple d'appli web minimaliste avec base de données sqlite, routage coté client, et utilisation de templates mustache pour générer les pages web (toujours coté client). Les seules choses qui sont exécutées coté serveur sont l'API et la gestion de la base de données (ainsi que l'envoi de la page unique de l'application située dans le dossier `public`).",
+  "main": "api.js",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.univ-nantes.fr/E24A014X/projet-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
