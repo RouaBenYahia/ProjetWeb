@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Activités</title>
+  <link rel ="stylesheet" href ="Message.css">
+</head>
+<body>
+  <header>
+    <section>
+      <img src="../img/logo_noir.jpg" alt="Logo">
+    </section>
+
+    <section>
+      <ul>
+        <li><a href="Acceuil.html">Acceuil</a></li>
+        <li><a  href="Messages.html">Mes chats</a></li>
+        <li><a href="choisir_activité.html">Choisir une activité</a></li>
+        <li><a href="créer_activité.html">Créer une activité</a></li>
+      </ul>
+    </section>
+
+    <img src="../img/user_img.jpg" alt="User">
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <ul class="nav">
+    <li>
+    <div class="sidebar">
+      <h2>Mes chats</h2>
+      <p>Voici les conversations correspondant aux activités que vous avez réservées.</p>
+      <div class="activity-list"> 
+        <button class="btn-fleche" onclick="changeActivity('Athlétisme')">Athlétisme <span class="fleche">❯</span></button>
+        <button class="btn-fleche" onclick="changeActivity('Soirée au bar')">Soirée au bar <span class="fleche">❯</span></button>
+        <button class="btn-fleche" onclick="changeActivity('Randonnée')">Randonnée <span class="fleche">❯</span></button>
+        <button class="btn-fleche" onclick="changeActivity('Pic-nic')">Pic-nic <span class="fleche">❯</span></button>
+        <button class="btn-fleche" onclick="changeActivity('Badminton')">Badminton <span class="fleche">❯</span> </button>
+      </div>
+      <br>
+      <label for="filtre">Filtrer les chats par types d’activités .</label>
+      <br> <br>
+        <select id="filtre" class="filtre_activité">
+        <option value=""></option>
+        <option value="type">&#160;Types</option>
+        <option value="alpha">&#160;Alphabétique</option>
+        </select>
+    </div>
+    <br>
+    <h4><a href="#" onclick= "reset()">Effacer la recherche</a></h4>
+    </li>
+    <li>
+    <div class="chat-container">
+      <div class="chat-header" id="chat-title">Athlétisme</div>
+      <div class="messages" id="messages">
+        <!-- Messages dynamiques -->
+      </div>
+      <div class="input-area">
+        <input type="text" id="message-input" placeholder="Tapez votre message ici..." />
+        <button id="envoyer" onclick="sendMessage()">Envoyer</button>
+      </div>
+    </div>
+    </li>
+    </ul>
+  </main>
+  <script src="Message.js"></script>
+</body>
+</html>
