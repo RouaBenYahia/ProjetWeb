@@ -20,27 +20,16 @@ passport.use(new LocalStrategy(
         dbHelper.users.byUsername(username)
             .then(
                 user => {
-                    console.log(`auth user : ${user.nom}`)
-                    console.log(user.password, password)
                     // Utilisateur pas dans la base de données
-                    if (!user) {
-                        cb(null, false);
-                        console.log('Pas bdd');
-                    }
+                    if (!user) { cb(null, false); }
+                    
                     // Utilisateur dans la base de données et mot de passe ok
-                    else if (user.mot_de_passe === password) {
-                        cb(null, user);
-                        console.log('ok');
-                    }
+                    else if (user.mot_de_passe === password) { cb(null, user); }
+
                     // Utilisateur dans la base de données mais mauvais mot de passe
-                    else {
-                        cb(null, false);
-                        console.log('mauvais mdp');
-                    }
+                    else { cb(null, false); }
                 },
-                err => {
-                    cb(err);
-                },
+                err => cb(err),
             );
     }
 ));
