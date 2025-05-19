@@ -12,7 +12,7 @@
   },
   "scripts": {
     "browsersync": "browser-sync start --proxy localhost:8080 --files '.,api,public'",
-    "nodemon": "nodemon server.js",
+    "nodemon": "nodemon JS_SERVER/server.js",
     "start": "npm-run-all -p nodemon browsersync"
   },
   "devDependencies": {

@@ -8,7 +8,7 @@ const hashManager = require('./hashManager.js');
 
 const createDb = () => {
     // try to read the file createDB.sql
-    fs.readFile('createDB.sqlite', (err, data) => {
+    fs.readFile('./DATABASE/createDB.sqlite', (err, data) => {
         if (err) {
             console.error(err + '\n' + 'Could not read createDB.sql. Cannot create database. Aborting.');
             require('process').exit(-1);
@@ -24,12 +24,12 @@ const createDb = () => {
 };
 
 const sqlite3 = require('sqlite3').verbose();
-const needCreate = !require('fs').existsSync('./PolyMusic.db');
-// Pas de problème pour faire un appel synchrone ici : on est dans la phase
-// d'initialisation du serveur et pas dans le traitement de requêtes.
-const db = new sqlite3.Database('./PolyMusic.db', sqlite3.OPEN_CREATE | sqlite3.OPEN_READWRITE, function (err) {
+const needCreate = !require('fs').existsSync('./DATABASE/Database.db');
+
+const db = new sqlite3.Database('./DATABASE/Database.db', sqlite3.OPEN_CREATE | sqlite3.OPEN_READWRITE, function (err) {
     if (err) {
         console.error(err + '\n' + 'Could not open or create the database. Aborting.');
+        console.log(err);
         require('process').exit(-1);
     }
     if (needCreate) {
