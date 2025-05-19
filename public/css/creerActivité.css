@@ -1,0 +1,135 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header{
+
+    background-color: #000;
+    color: #fff;
+    padding: 10px 30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+header h1{
+    margin-left: 0;
+    text-align: center;
+    padding-top: 1rem;
+
+}
+
+header section{
+    gap: 0;
+    display: flex;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+  }
+
+ul li{
+    text-decoration: none;
+}
+
+li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+header nav a:hover {
+    color: #4400f0;
+}
+
+
+header img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding-top: 0.5rem;
+}
+
+main{
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 15px;
+    background-color: #eef0ff;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="datetime-local"],
+  textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .file-upload {
+    background-color: #f7f7f7;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .file-upload input {
+    margin-top: 10px;
+  }
+
+  .submit-btn {
+    background-color: #2962ff;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 150px;
+    align-self: center;
+  }
+
+  .submit-btn:hover {
+    background-color: #0039cb;
+  }
