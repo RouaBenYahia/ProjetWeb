@@ -1,6 +1,7 @@
 /* eslint-env node */
 'use strict';
 const fs = require('fs');
+const hashManager = require('./hashManager.js'); 
 
 // Ce modules fournit quelques fonction pour simplifier l'accès
 // à notre base de données sqlite
@@ -55,7 +56,17 @@ module.exports.users = {
     all: () => all('select * from Utilisateur;'),
 
     // Méthode pour ajouter un utilisateur
-    addUser: (nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) => get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("${nom}", "${prenom}", "${pseudo}", "${mot_de_passe}", "${email}", ${age}, "${centre_interet}")`)
+    addUser: async (nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) => {
+
+        // Hachage du mdp
+        const hashedPassword = await hashManager.hash(mot_de_passe);
+        const usernameAlreadyExists = await get(`select * from Utilisateur where pseudo="${pseudo}"`)
+        
+        const query = `INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) 
+                        VALUES ("${nom}", "${prenom}", "${pseudo}", "${hashedPassword}", "${email}", ${age}, "${centre_interet}")`;
+
+        return usernameAlreadyExists ? null : get(query);
+    }
 };
 
 
