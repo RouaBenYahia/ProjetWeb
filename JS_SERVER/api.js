@@ -18,7 +18,7 @@ module.exports = (passport) => {
 
     // Point d'entrée permettant de récupérer la liste des albums d'un artiste
     // Pas besoin d'authentification pour accéder aux albums on n'utilise pas passport ici
-    app.get('/artist/:artist_id/albums', function (req, res, next) {
+    /*app.get('/artist/:artist_id/albums', function (req, res, next) {
         dbHelper.artists.byId(req.params.artist_id).albums.then(
             albums => {
                 res.set('Content-type', 'application/json');
@@ -28,11 +28,11 @@ module.exports = (passport) => {
                 next(err);
             },
         );
-    });
+    });*/
 
     // Point d'entrée permettant de récupérer la liste des artistes
     // Pas besoin d'authentification pour accéder aux albums on n'utilise pas passport ici
-    app.get('/artists', function (req, res, next) {
+    /*app.get('/artists', function (req, res, next) {
         dbHelper.artists.all().then(
             artists => {
                 res.set('Content-type', 'application/json');
@@ -42,7 +42,56 @@ module.exports = (passport) => {
                 next(err);
             },
         );
-    });
+    });*/
+
+app.post('/auth/register', function (req, res, next) {
+    const data = req.body;
+    const nom = data.nom;
+    const prenom = data.prenom;
+    const username = data.username;
+    const password = data.password;
+    const age = data.age;
+    const centre_interets = data.centre_interets;
+    const date_creation = new Date().toISOString();
+
+    dbHelper.register.addUser(nom, prenom, username, password, age, centre_interets, date_creation)
+        .then(result => {
+            res.status(201).json({ success: true, user: result });
+        })
+        .catch(err => {
+            next(err); 
+        });
+});
+
+
+// il faut deja etre connecte 
+function ensureAuthenticated(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+    res.status(401).json({ success: false, message: 'Not authenticated' });
+}
+
+app.get('/users/me', ensureAuthenticated, (req, res) => {
+    const userId = req.user.id;
+    dbHelper.users.byId(userId)
+        .then(user => {
+            if (!user) {
+                return res.status(404).json({ success: false, message: 'User not found' });
+            }
+            res.json({ success: true, user });
+        })
+        .catch(err => {
+            console.error(err);
+            res.status(500).json({ success: false, message: 'Database error' });
+        });
+});
+
+app.get('/activities',ensureAuthenticated,(req,res)=>{
+    
+})
+
+
 
     // Exemple de point d'entré (qui ne fait rien d'intressant) de l'api
     // qui nécessite une authentification.
@@ -68,7 +117,7 @@ module.exports = (passport) => {
     // Authentification pour accéder aux parties privées de l'api (on n'en a pas dans cet exemple)
     // et aux templates privés
     // C'est ici qu'on utilise passport pour créer une session utilisateur
-    app.post('/login', function (req, res, next) {
+    app.post('/auth/login', function (req, res, next) {
         if (!req.body.username) {
             return res.send({success: false, message: 'empty username'});
         }
@@ -90,6 +139,9 @@ module.exports = (passport) => {
             });
         })(req, res, next);
     });
+
+
+    
 
     return app;
 }
