@@ -63,47 +63,44 @@ const all = sql => new Promise(function (resolve, reject) {
     });
 });
 
+all("SELECT name FROM sqlite_master WHERE type='table'")
+    .then(tables => console.log("Tables dans la base :", tables))
+    .catch(console.error);
 
-// Cet export met à disposition des programmeurs 2 fonctions
-// dbhelper.artists.byId, qui récupère les infos d'un artiste particulier (via son id)
-// dbhelper.artists.all, qui récupère tous les artistes
-// module.exports.artists = {
-//     byId: id => ({
-//         get albums() {
-//             return all(`
-//                 select year, album.name
-//                     from album, artist
-//                     where artist.id = artist_id
-//                         and artist.id = ${id|0};
-//             `);
-//         },
-//     }),
-//     all: () => all('select id, name from artist'),
-// };
+// get('select * from Utilisateur where pseudo="nathan123"').then(tables=>console.log(tables));
 
-// Cet export met à disposition des programmeurs 2 fonctions
-// utiles pour l'authentification des utilisateurs
-// dbhelper.users.byUsername, qui récupère un utilisateur par son nom
-// dbhelper.users.byId, qui récupère un utilisateur par son Id
+
 module.exports.users = {
-    byUsername: pseudo => get(`select * from Utilisateur where name = '${pseudo}';`),
+    byUsername: pseudo => get(`select * from Utilisateur where pseudo = '${pseudo}';`),
     byId: id => get(`select * from Utilisateur where id = ${id};`),
-    byName : (lastName, firstName) => get(`select * from Utilisateur where nom='${lastName}' and prenom='${firstName}';`)
+    byName: (lastName, firstName) => get(`select * from Utilisateur where nom='${lastName}' and prenom='${firstName}';`),
+    all: () => all('select * from Utilisateur;'),
+    // Méthode pour ajouter un utilisateur
+    addUser: (nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) => {
+        return get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) 
+                    VALUES ("${nom}", "${prenom}", "${pseudo}", "${mot_de_passe}", "${email}", ${age}, "${centre_interet}")`);
+    }
 };
 
+/* // Ajout des utilisateurs en dur
+Promise.all([
+    module.exports.users.addUser("Nathan", "Domenichini", "nathan123", "mdp", "user1@example.com", 19, "JV"),
+    module.exports.users.addUser("Alice", "Martin", "alice_rocks", "mdp", "user2@example.com", 20, "Cinéma"),
+    module.exports.users.addUser("Bob", "Durand", "bob_the_music", "mdp", "user3@example.com", 21, "Musique"),
+    module.exports.users.addUser("Claire", "Bernard", "claire_sport", "mdp", "user4@example.com", 22, "Sport"),
+    module.exports.users.addUser("David", "Petit", "david_reads", "mdp", "user5@example.com", 23, "Lecture"),
+    module.exports.users.addUser("Emma", "Robert", "emma_jv", "mdp", "user6@example.com", 24, "JV"),
+    module.exports.users.addUser("Fabien", "Moreau", "fabien_cuisine", "mdp", "user7@example.com", 25, "Cuisine"),
+    module.exports.users.addUser("Giselle", "Fournier", "giselle_photo", "mdp", "user8@example.com", 26, "Photographie"),
+    module.exports.users.addUser("Hugo", "Lemoine", "hugo_jv", "mdp", "user9@example.com", 27, "JV"),
+    module.exports.users.addUser("Isabelle", "Renard", "isabelle_voyage", "mdp", "user10@example.com", 28, "Voyage")
+])
+.then(() => {
+    console.log("Les utilisateurs ont été ajoutés avec succès !");
+})
+.catch(console.error); */
 
-// Ajout des users en dur
-get('delete from Utilisateur')
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Nathan", "Domenichini", "nathan123", "mdp", "user1@example.com", 19, "JV")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Alice", "Martin", "alice_rocks", "mdp", "user2@example.com", 20, "Cinéma")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Bob", "Durand", "bob_the_music", "mdp", "user3@example.com", 21, "Musique")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Claire", "Bernard", "claire_sport", "mdp", "user4@example.com", 22, "Sport")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("David", "Petit", "david_reads", "mdp", "user5@example.com", 23, "Lecture")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Emma", "Robert", "emma_jv", "mdp", "user6@example.com", 24, "JV")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Fabien", "Moreau", "fabien_cuisine", "mdp", "user7@example.com", 25, "Cuisine")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Giselle", "Fournier", "giselle_photo", "mdp", "user8@example.com", 26, "Photographie")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Hugo", "Lemoine", "hugo_jv", "mdp", "user9@example.com", 27, "JV")`);
-get(`INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES ("Isabelle", "Renard", "isabelle_voyage", "mdp", "user10@example.com", 28, "Voyage")`);
+
 
 
 
