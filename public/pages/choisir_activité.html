@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Activités - Polytech Nantes</title>
+  <link rel ="stylesheet" href ="../css/choisir_activité.css">
+</head>
+<body>
+    <header>
+        <section>
+            <img src = "../img/logo_noir.jpg">
+            <h1>Activités</h1>
+        </section>
+
+        <section>
+           <nav>
+            <a href ="Acceuil.html">Acceuil</a>
+            <a href ="Messages.html">Mes chats</a>
+            <a href ="choisir_activité.html">choisir une activité</a>
+            <a href ="créer_activité.html">créer une activité</a>
+           </nav>
+        </section>
+        <a href= "connexion.html" ><img src = "../img/user_img.jpg"></a>
+    </header>
+    <main>
+    <h1>Polytech Nantes, Chantrerie</h1>
+
+    <ul class="nav">
+    <li>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Filtres</h2>
+      <p>Sélectionnez une période ainsi que vos jours préférés pour l'activité.</p>
+
+      <select id="annee">
+        <option>Année 2024-2025</option>
+      </select>
+
+      <select id="jours">
+        <option>Jours</option>
+      </select>
+
+      <p>Filtrer les activités par types et par lieux.</p>
+
+      <select id="types">
+        <option>Types</option>
+      </select>
+
+      <select id="villes">
+        <option>Villes</option>
+      </select>
+
+      <select id="sites">
+        <option>Sites</option>
+      </select>
+
+      <select id="localisations">
+        <option>Localisations</option>
+      </select>
+
+      <h4 class="reset" onclick="resetFilters()">Effacer la recherche</h4>
+    </div>
+    </li>
+    <li>
+    <div class="main">
+      <table>
+        <thead>
+          <tr>
+            <th>Activités</th>
+            <th>Types</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="activite-list">
+          <!-- Les activités seront injectées dynamiquement ici -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </li>>
+  <script src="../js/choisir_activité.js"></script>
+
+</body>
+</html>
