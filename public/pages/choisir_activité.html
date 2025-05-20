@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <title>Activités - Polytech Nantes</title>
-  <link rel ="stylesheet" href ="../css/choisir_activité.css">
+  <link rel ="stylesheet" href ="choisir_activité.css">
 </head>
 <body>
-    <header>
+    <header id="header">
         <section>
             <img src = "../img/logo_noir.jpg">
             <h1>Activités</h1>
         </section>
-
         <section>
            <nav>
             <a href ="Acceuil.html">Acceuil</a>
@@ -22,7 +21,7 @@
         </section>
         <a href= "connexion.html" ><img src = "../img/user_img.jpg"></a>
     </header>
-    <main>
+    <main id="main">
     <h1>Polytech Nantes, Chantrerie</h1>
 
     <ul class="nav">
@@ -78,7 +77,50 @@
     </div>
   </div>
   </li>>
-  <script src="../js/choisir_activité.js"></script>
+  </ul>
+  </main> 
+  <div class="popup-overlay" id="popup-overlay">
+    <div class="popup">
+      <div class="popup-image" id="popup-image"></div>
+      <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <div class="popup-header">
+          <div id="rond"></div>
+          <h2 id="popup-title">Titre</h2>
+        </div>
+        <table class="popup-table">
+          <thead>
+            <tr>
+              <th>Créneaux</th>
+              <th>Horaires</th>
+              <th>Adresse</th>
+              <th>Organisateur</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="popup-table-body">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- Deuxième popup : informations complémentaires -->
+  <div id="more-info-overlay" class="popup2-overlay" style="display: none; z-index: 2000;">
+    <div class="more-info-popup">
+      <div class="popup2-header">
+        <h3>Informations complémentaires</h3>
+        <span class="popup2-close" onclick="closeMoreInfoPopup()">✖️</span>
+      </div>
+      <div class="popup2-body">
+        <p id="more-info-text">
+          L’activité du jour est le saut en hauteur, rendez-vous en tenues directement dans le gymnase car les vestiaires sont pour le moment en travaux.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="choisir_activité.js"></script>
 
 </body>
 </html>
