@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "body-parser": "^1.19.0",
     "connect-ensure-login": "^0.1.1",
     "cookie-parser": "^1.4.6",
@@ -11,7 +12,7 @@
   },
   "scripts": {
     "browsersync": "browser-sync start --proxy localhost:8080 --files '.,api,public'",
-    "nodemon": "nodemon server.js",
+    "nodemon": "nodemon JS_SERVER/server.js",
     "start": "npm-run-all -p nodemon browsersync"
   },
   "devDependencies": {

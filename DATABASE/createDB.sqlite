@@ -1,0 +1,66 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE Utilisateur (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT,
+    prenom TEXT,
+    pseudo TEXT,
+    mot_de_passe TEXT,
+    email TEXT,
+    age INTEGER,
+    centre_interet TEXT,
+    date_creation TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE NoteActivite (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER REFERENCES Utilisateur(id),
+    activite_id INTEGER REFERENCES Activite(id),
+    note INTEGER CHECK(note BETWEEN 1 AND 5),
+    commentaire TEXT,
+    date TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE InscriptionActivite (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER REFERENCES Utilisateur(id),
+    activite_id INTEGER REFERENCES Activite(id),
+    statut TEXT CHECK (statut IN ('en_attente', 'accepte', 'refuse')),
+    date_demande TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE SuiviOrganisateur (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER REFERENCES Utilisateur(id),
+    organisateur_id INTEGER REFERENCES Utilisateur(id),
+    date_suivi TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE MessageChat (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    auteur_id INTEGER REFERENCES Utilisateur(id),
+    activite_id INTEGER REFERENCES Activite(id),
+    contenu TEXT,
+    date_envoi TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Notification (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER REFERENCES Utilisateur(id),
+    type TEXT,
+    contenu TEXT,
+    lu INTEGER, -- 0 pour faux, 1 pour vrai
+    date_notif TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Activite (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titre TEXT,
+    description TEXT,
+    lieu TEXT,
+    slots INTEGER,
+    price DECIMAL(8,2),
+    date TEXT,
+    organisateur_id INTEGER REFERENCES Utilisateur(id),
+    date_creation TEXT DEFAULT CURRENT_TIMESTAMP -- pas de type TEXT en SQLite, stockage en "YYYY-MM-DD HH:MM:SS"
+);

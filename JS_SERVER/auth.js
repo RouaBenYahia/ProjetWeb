@@ -8,34 +8,26 @@
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const dbHelper = require('./dbhelper.js');
+const hashManager = require('./hashManager.js'); 
 
 // LocalStrategy = stockage des identifiants et mots de passe
 // des utilisateurs en local dans notre base de données
 passport.use(new LocalStrategy(
     function (username, password, cb) {
-        // On récupère les information (mot de passe) de l'utilisateur
-        // passé en paramètre
-        // !!! Attention !!! dans votre formulaire de login vos champs login et password doivent 
-        // s'appeler "username" et "password" (et pas autrement) pour que passport puisse les récupérer
         dbHelper.users.byUsername(username)
             .then(
-                user => {
+                async user => {
+                    const passwordValid = await hashManager.compare(password, user.mot_de_passe);
                     // Utilisateur pas dans la base de données
-                    if (!user) {
-                        cb(null, false);
-                    }
+                    if (!user) { cb(null, false); }
+                    
                     // Utilisateur dans la base de données et mot de passe ok
-                    else if (user.password === password) {
-                        cb(null, user);
-                    }
+                    else if (passwordValid) { cb(null, user); }
+
                     // Utilisateur dans la base de données mais mauvais mot de passe
-                    else {
-                        cb(null, false);
-                    }
+                    else { cb(null, false); }
                 },
-                err => {
-                    cb(err);
-                },
+                err => cb(err),
             );
     }
 ));
