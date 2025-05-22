@@ -74,10 +74,11 @@ module.exports.users = {
 module.exports.activites = {
     all: () => all('select * from Activite'),
     byId: id => get(`select * from Activite where id = ${id};`),
-    updateById: (id, { titre, description, lieu, slots, price, date_time }) => run(
+    updateById: (id, { titre, description, lieu, slots, price, date_time }) => get(
             `UPDATE Activite 
              SET titre = '${titre}', description = '${description}', lieu = '${lieu}', slots = '${slots}', price = '${price}', date_time = '${date_time}'
-             WHERE id = '${id}'`)
+             WHERE id = '${id}'`),
+    supprimerById:id => get(`delete * from Activite where id = ${id};`)       
 };
 
 

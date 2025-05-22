@@ -130,7 +130,15 @@ module.exports = (passport) => {
                 res.status(500).json({ success: false, message: 'Database error' });
             });
 
+    })
 
+    app.delete('/activities/:id',ensureAuthenticated,(req,res)=>{
+        dbHelper.activites.SupprimerbyId()
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
 
     })
 
