@@ -18,6 +18,7 @@ function GererActivite(event){
     const nbPlaces = form.querySelector('input[placeholder="Nombre de places disponibles"]').value.trim();
     const prix = form.querySelector('input[placeholder="Prix"]').value.trim();
     const date = form.querySelector('input[placeholder="Date"]').value.trim();
+    const image = form.querySelector('input[type="file"]').value.trim();
 
     //validation
     if(!titre || !description || !lieu || isNaN(nbPlaces) || !prix || !date){
@@ -35,6 +36,7 @@ function GererActivite(event){
         slots: nbPlaces,
         price: prix,
         date,
+        image,
         organisateur_id: user.id // si stocké lors du login
     };
 
@@ -63,3 +65,5 @@ function GererActivite(event){
 
 
   }
+
+  document.getElementById('#rej').addEventListener("submit", GererActivite)
