@@ -115,6 +115,25 @@ module.exports = (passport) => {
             });
     });
 
+    app.put('/activities/:id',ensureAuthenticated,(req,res)=>{
+        const id= req.params.id;
+        const titre= req.body.titre;
+        const description = req.body.description;
+        const  lieu = req.body.lieu;
+        const slots = req.body.slots;
+        const price = req.body.price;
+        const date_time = req.body.date_time;
+        dbHelper.activites.updateById()
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+
+
+
+    })
+
 
     
 

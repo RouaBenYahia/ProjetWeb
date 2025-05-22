@@ -2,6 +2,7 @@
 'use strict';  
 const fs = require('fs');
 const hashManager = require('./hashManager.js'); 
+const { runInContext } = require('vm');
 
 // Ce modules fournit quelques fonction pour simplifier l'accès
 // à notre base de données sqlite
@@ -73,4 +74,14 @@ module.exports.users = {
 module.exports.activites = {
     all: () => all('select * from Activite'),
     byId: id => get(`select * from Activite where id = ${id};`),
+    updateById: (id, { titre, description, lieu, slots, price, date_time }) => run(
+            `UPDATE Activite 
+             SET titre = '${titre}', description = '${description}', lieu = '${lieu}', slots = '${slots}', price = '${price}', date_time = '${date_time}'
+             WHERE id = '${id}'`)
 };
+
+
+
+module.exports.activites={
+    
+}
