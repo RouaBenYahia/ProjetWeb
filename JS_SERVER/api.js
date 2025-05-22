@@ -105,7 +105,12 @@ module.exports = (passport) => {
     app.post('/activities', ensureAuthenticated, (req,res)=>{
         const titre = req.body.nom;
         const desc= req.body.description;
-        const lieu=
+        const  lieu = req.body.lieu;
+        const slots = req.body.slots;
+        const price = req.body.price;
+        const date_time = req.body.date_time;
+        const type = req.body.type;
+        
         
         dbHelper.activites.all()
             .then(liste => res.status(200).json(liste))
@@ -123,6 +128,9 @@ module.exports = (passport) => {
         const slots = req.body.slots;
         const price = req.body.price;
         const date_time = req.body.date_time;
+        const type = req.body.type;
+        const image = req.body.type;
+
         dbHelper.activites.updateById()
         .then(resultat=>res.status.json(resultat))
         .catch(err => {
@@ -133,7 +141,8 @@ module.exports = (passport) => {
     })
 
     app.delete('/activities/:id',ensureAuthenticated,(req,res)=>{
-        dbHelper.activites.SupprimerbyId()
+        const id = decodeURI(req.params.id);
+        dbHelper.activites.SupprimerbyId(id)
         .then(resultat=>res.status.json(resultat))
         .catch(err => {
                 console.error(err);
@@ -141,6 +150,88 @@ module.exports = (passport) => {
             });
 
     })
+
+     app.post('/registrations',ensureAuthenticated,(req,res)=>{
+         const utilisateur_id=req.body.utilisateur_id;
+        const activite_id = req.body.activite_id;
+        dbHelper.registrations.update(utilisateur_id,activite_id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+
+    })
+
+    app.get('/activities/:id/registrations',ensureAuthenticated,(req,res)=>{
+        const id = decodeURI(req.params.id);
+        dbHelper.registrations.getActiviteById(id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
+    app.put('/registrations/:id',ensureAuthenticated,(req,res)=>{
+        const id = decodeURI(req.params.id);
+        const activite_id= req.params.activite_id;
+        dbHelper.registrations.validerourefuser(id,activite_id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
+    app.delete('/registrations/:id',ensureAuthenticated,(req,res)=>{
+        const id = decodeURI(req.params.id);
+        dbHelper.registrations.supprimer(id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
+    app.get('/activities/:id/message',ensureAuthenticated,(req,res)=>{
+        const id = decodeURI(req.params.id);
+        dbHelper.activites.historiquechat(id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+
+    })
+
+    app.post('/activities/:id/message',ensureAuthenticated,(req,res)=>{
+        const id = decodeURI(req.params.id);
+        const auteur_id = req.body.auteur_id;
+        const contenu = req.body.contenu;
+        dbHelper.activites.envoyermessage(id,auteur_id,contenu)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+
+    })
+    app.get('/ratings',ensureAuthenticated,(req,res)=>{
+        const utilisateur_id=req.body.utilisateur_id;
+        const activite_id= req.body.activity_id;
+        const note = req.body.note;
+        const commentaire = req.body.commentaire;
+        dbHelper.ratings.soumettrenote(utilisateur_id,activite_id,note,commentaire)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
+
+
 
 
     

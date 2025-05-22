@@ -62,5 +62,7 @@ CREATE TABLE Activite (
     price DECIMAL(8,2),
     date TEXT,
     organisateur_id INTEGER REFERENCES Utilisateur(id),
-    date_creation TEXT DEFAULT CURRENT_TIMESTAMP -- pas de type TEXT en SQLite, stockage en "YYYY-MM-DD HH:MM:SS"
+    date_creation TEXT DEFAULT CURRENT_TIMESTAMP, -- pas de type TEXT en SQLite, stockage en "YYYY-MM-DD HH:MM:SS"
+    type TEXT,
+    image TEXT
 );

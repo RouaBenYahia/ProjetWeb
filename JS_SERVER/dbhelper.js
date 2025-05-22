@@ -74,15 +74,42 @@ module.exports.users = {
 module.exports.activites = {
     all: () => all('select * from Activite'),
     byId: id => get(`select * from Activite where id = ${id};`),
-    updateById: (id, { titre, description, lieu, slots, price, date_time }) => get(
+    updateById: (id, { titre, description, lieu, slots, price, date_time, type, image }) =>
+        run(
             `UPDATE Activite 
-             SET titre = '${titre}', description = '${description}', lieu = '${lieu}', slots = '${slots}', price = '${price}', date_time = '${date_time}'
-             WHERE id = '${id}'`),
-    supprimerById:id => get(`delete * from Activite where id = ${id};`)       
+             SET titre = '${titre}', 
+                 description = '${description}', 
+                 lieu = '${lieu}', 
+                 slots = '${slots}', 
+                 price = '${price}', 
+                 date_time = '${date_time}', 
+                 type = '${type}', 
+                 image = '${image}'
+             WHERE id = '${id}'`
+        ),
+
+   supprimerById: id =>
+        run(`DELETE FROM Activite WHERE id ='${id}'`),
+   historiquechat : id => run(`select * from MessageChat WHERE activite_id='${id}' ORDER BY date_envoi;`),
+   envoyermessage : (id,auteur_id,contenu) => run(`insert into MessageChat (auteur_id,activite_id,contenu,date_envoi) values('${id}','${auteur_id}','${contenu}',datetime('now')`)
+   
 };
 
 
 
-module.exports.activites={
-    
+
+module.exports.registrations = {
+    update: (utilisateur_id, activite_id) => 
+        run(`INSERT INTO InscriptionActivite 
+             (utilisateur_id, activite_id, statut, date_demande) 
+             VALUES ('${utilisateur_id}', '${activite_id}', 'en_attente', datetime('now'))`),
+    getActiviteById:(id)=> run(`SELECT * FROM inscription_activite WHERE activite_id='${id}';`),
+    validerourefuser:(id,statut)=> run(`UPDATE inscription_activite SET statut='${statut},date_traitement=datetime('now') WHERE id=${id};`),
+    supprimer:(id)=> run(`DELETE FROM inscription_activite WHERE id='${id}' AND statut='en_attente';`)
+};
+module.exports.ratings ={
+    soumettrenote:(utilisateur_id,activite_id,note,commentaire)=>
+        run(`INSERT INTO NoteActivite (utilisateur_id,activite_id,note,commentaire,date) VALUES('${utilisateur_id}', '${activite_id}', '${note}','${commentaire}', datetime('now'))`),
 }
+
+
