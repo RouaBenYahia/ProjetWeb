@@ -65,7 +65,7 @@ module.exports.users = {
         const query = `INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) 
                         VALUES ("${nom}", "${prenom}", "${pseudo}", "${hashedPassword}", "${email}", ${age}, "${centre_interet}")`;
 
-        return usernameAlreadyExists ? null : await get(query);
+        return usernameAlreadyExists ? null : get(query);
     }
 };
 
@@ -73,4 +73,11 @@ module.exports.users = {
 module.exports.activites = {
     all: () => all('select * from Activite'),
     byId: id => get(`select * from Activite where id = ${id};`),
+
+    addActivite: (titre, desc, lieu, slots, prix, date, organisateur_id) => {
+        const query = `INSERT INTO Activite(titre, description, lieu, slots, prix, date, organisateur_id) 
+                        VALUES ("${titre}", "${desc}", "${lieu}", "${slots}", "${prix}", "${date}", "${organisateur_id}");`;
+
+        return get(query);
+    }
 };

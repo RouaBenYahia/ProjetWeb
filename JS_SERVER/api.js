@@ -34,12 +34,10 @@ module.exports = (passport) => {
 
         dbHelper.users.addUser(nom, prenom, username, password, email, age, centre_interets)
             .then(result => {
-                // console.log(result);
-                res.status(201).json({ success: true, user: result });
+                if(result) res.status(201).json({ success: true});
+                else res.status(400).json({ success: false});
             })
-            .catch(err => {
-                next(err); 
-            });
+            .catch(err => next(err));
     });
 
     app.post('/auth/login', function (req, res, next) {
@@ -103,16 +101,17 @@ module.exports = (passport) => {
 
 
     app.post('/activities', ensureAuthenticated, (req,res)=>{
-        const titre = req.body.nom;
-        const desc= req.body.description;
-        const lieu=
+        const titre = req.body.titre;
+        const desc = req.body.description;
+        const lieu = req.body.lieu;
+        const slots = req.body.slots;
+        const prix = req.body.prix;
+        const date = req.body.date;
+        const organisateur_id = req.body.organisateur_id;
         
-        dbHelper.activites.all()
-            .then(liste => res.status(200).json(liste))
-            .catch(err => {
-                console.error(err);
-                res.status(500).json({ success: false, message: 'Database error' });
-            });
+        dbHelper.activites.addActivites(titre, desc, lieu, slots, prix, date, organisateur_id)
+            .then(result => res.status(201).json({ success: true, user: result }))
+            .catch(err => next(err));
     });
 
 
