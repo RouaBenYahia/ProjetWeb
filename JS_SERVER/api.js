@@ -73,7 +73,7 @@ module.exports = (passport) => {
                 if (!user) {
                     return res.status(404).json({ success: false, message: 'User not found' });
                 }
-                res.json({ success: true, user });
+                res.status(200).json({ success: true, user });
             })
             .catch(err => {
                 console.error(err);
@@ -81,8 +81,38 @@ module.exports = (passport) => {
             });
     });
 
-    app.get('/activities',ensureAuthenticated,(req,res)=>{
+    app.get('/activities', ensureAuthenticated, (req,res)=>{
+        dbHelper.activites.all()
+            .then(liste => res.status(200).json(liste))
+            .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    });
+
+
+    app.get('/activities/:activity_id', ensureAuthenticated, (req,res)=>{
+        const activity_id = decodeURI(req.params.activity_id);
+        dbHelper.activites.byId(activity_id)
+            .then(liste => res.status(200).json(liste))
+            .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    });
+
+
+    app.post('/activities', ensureAuthenticated, (req,res)=>{
+        const titre = req.body.nom;
+        const desc= req.body.description;
+        const lieu=
         
+        dbHelper.activites.all()
+            .then(liste => res.status(200).json(liste))
+            .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
     });
 
 

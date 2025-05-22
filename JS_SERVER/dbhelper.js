@@ -70,11 +70,7 @@ module.exports.users = {
 };
 
 
-
-
-
-
-
-
-
-
+module.exports.activites = {
+    all: () => all('select * from Activite'),
+    byId: id => get(`select * from Activite where id = ${id};`),
+};
