@@ -1,5 +1,5 @@
 /* eslint-env node */
-'use strict';
+'use strict';  
 const fs = require('fs');
 const hashManager = require('./hashManager.js'); 
 
