@@ -16,12 +16,10 @@ passport.use(new LocalStrategy(
     function (username, password, cb) {
         dbHelper.users.byUsername(username)
             .then(
-                user => {
-                    const passwordValid = hashManager.compare(password, user.mot_de_passe);
-
+                async user => {
+                    const passwordValid = await hashManager.compare(password, user.mot_de_passe);
                     // Utilisateur pas dans la base de données
                     if (!user) { cb(null, false); }
-                    
                     
                     // Utilisateur dans la base de données et mot de passe ok
                     else if (passwordValid) { cb(null, user); }

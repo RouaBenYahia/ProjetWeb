@@ -65,7 +65,7 @@ module.exports.users = {
         const query = `INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) 
                         VALUES ("${nom}", "${prenom}", "${pseudo}", "${hashedPassword}", "${email}", ${age}, "${centre_interet}")`;
 
-        return usernameAlreadyExists ? null : get(query);
+        return usernameAlreadyExists ? null : await get(query);
     }
 };
 

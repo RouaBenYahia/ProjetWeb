@@ -10,6 +10,7 @@ const app = express();
 // et de nos modules à nous !
 const api = require('./api.js');
 const auth = require('./auth.js');
+app.use(express.json());
 
 // on met en place une authentification valide pour toute le site
 const passport = auth(app);
