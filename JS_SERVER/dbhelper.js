@@ -1,7 +1,8 @@
 /* eslint-env node */
-'use strict';
+'use strict';  
 const fs = require('fs');
 const hashManager = require('./hashManager.js'); 
+const { runInContext } = require('vm');
 
 // Ce modules fournit quelques fonction pour simplifier l'accès
 // à notre base de données sqlite
@@ -80,4 +81,58 @@ module.exports.activites = {
 
         return get(query);
     }
+    updateById: (id, { titre, description, lieu, slots, price, date_time, type, image }) =>
+        run(
+            `UPDATE Activite 
+             SET titre = '${titre}', 
+                 description = '${description}', 
+                 lieu = '${lieu}', 
+                 slots = '${slots}', 
+                 price = '${price}', 
+                 date_time = '${date_time}', 
+                 type = '${type}', 
+                 image = '${image}'
+             WHERE id = '${id}'`
+        ),
+
+   supprimerById: id =>
+        run(`DELETE FROM Activite WHERE id ='${id}'`),
+   historiquechat : id => run(`select * from MessageChat WHERE activite_id='${id}' ORDER BY date_envoi;`),
+   envoyermessage : (id,auteur_id,contenu) => run(`insert into MessageChat (auteur_id,activite_id,contenu,date_envoi) values('${id}','${auteur_id}','${contenu}',datetime('now')`),
+   recupererNote:(activite_id)=> run(`utilisateur_id,note,commentaire,date FROM NoteActivite WHERE activite_id='${activite_id}';`)
+   
 };
+
+
+
+
+module.exports.registrations = {
+    update: (utilisateur_id, activite_id) => 
+        run(`INSERT INTO InscriptionActivite 
+             (utilisateur_id, activite_id, statut, date_demande) 
+             VALUES ('${utilisateur_id}', '${activite_id}', 'en_attente', datetime('now'))`),
+    getActiviteById:(id)=> run(`SELECT * FROM inscription_activite WHERE activite_id='${id}';`),
+    validerourefuser:(id,statut)=> run(`UPDATE inscription_activite SET statut='${statut},date_traitement=datetime('now') WHERE id=${id};`),
+    supprimer:(id)=> run(`DELETE FROM inscription_activite WHERE id='${id}' AND statut='en_attente';`)
+};
+module.exports.ratings ={
+    soumettrenote:(utilisateur_id,activite_id,note,commentaire)=>
+        run(`INSERT INTO NoteActivite (utilisateur_id,activite_id,note,commentaire,date) VALUES('${utilisateur_id}', '${activite_id}', '${note}','${commentaire}', datetime('now'))`),
+}
+
+
+module.exports.notifications={
+    byId:(utilisateur_id) => run (`SELECT * FROM Notification WHERE utilisateur_id='${utilisateur_id}' ORDER BY date_notif DESC;`)
+}
+
+module.exports.follows = {
+    suivreorganisateur:(utilisateur_id,organisateur_id)=>
+        run(`INSERT INTO SuiviOrganisateur(utilisateur_id,organisateur_id,date_suivi) VALUES ('${utilisateur_id}','${organisateur_id}',datetime('now'));`),
+
+    sedesabonner:(utilisateur_id,organisateur_id) =>
+        run(`DELETE FROM suivi_organisateur WHERE utilisateur_id='${utilisateur_id}' AND organisateur_id='${organisateur_id}'`)
+
+}
+
+
+

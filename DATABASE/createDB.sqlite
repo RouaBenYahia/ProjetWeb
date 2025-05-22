@@ -61,6 +61,10 @@ CREATE TABLE Activite (
     slots INTEGER,
     prix INTEGER,
     date TEXT,
+    type TEXT,
+    image TEXT,
     organisateur_id INTEGER REFERENCES Utilisateur(id),
-    date_creation TEXT DEFAULT CURRENT_TIMESTAMP
+    date_creation TEXT DEFAULT CURRENT_TIMESTAMP, -- pas de type TEXT en SQLite, stockage en "YYYY-MM-DD HH:MM:SS"
+    type TEXT,
+    image TEXT
 );
