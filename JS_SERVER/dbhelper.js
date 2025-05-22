@@ -61,10 +61,10 @@ module.exports.users = {
 
         // Hachage du mdp
         const hashedPassword = await hashManager.hash(mot_de_passe);
-        const usernameAlreadyExists = await get(`select * from Utilisateur where pseudo="${pseudo}"`)
+        const usernameAlreadyExists = await get(`select * from Utilisateur where pseudo="${pseudo}";`)
         
         const query = `INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) 
-                        VALUES ("${nom}", "${prenom}", "${pseudo}", "${hashedPassword}", "${email}", ${age}, "${centre_interet}")`;
+                        VALUES ("${nom}", "${prenom}", "${pseudo}", "${hashedPassword}", "${email}", ${age}, "${centre_interet}");`;
 
         return usernameAlreadyExists ? null : get(query);
     }
@@ -80,26 +80,23 @@ module.exports.activites = {
                         VALUES ("${titre}", "${desc}", "${lieu}", "${slots}", "${prix}", "${date}", "${organisateur_id}");`;
 
         return get(query);
-    }
-    updateById: (id, { titre, description, lieu, slots, price, date_time, type, image }) =>
-        run(
-            `UPDATE Activite 
-             SET titre = '${titre}', 
-                 description = '${description}', 
-                 lieu = '${lieu}', 
-                 slots = '${slots}', 
-                 price = '${price}', 
-                 date_time = '${date_time}', 
-                 type = '${type}', 
-                 image = '${image}'
-             WHERE id = '${id}'`
-        ),
+    },
 
-   supprimerById: id =>
-        run(`DELETE FROM Activite WHERE id ='${id}'`),
-   historiquechat : id => run(`select * from MessageChat WHERE activite_id='${id}' ORDER BY date_envoi;`),
-   envoyermessage : (id,auteur_id,contenu) => run(`insert into MessageChat (auteur_id,activite_id,contenu,date_envoi) values('${id}','${auteur_id}','${contenu}',datetime('now')`),
-   recupererNote:(activite_id)=> run(`utilisateur_id,note,commentaire,date FROM NoteActivite WHERE activite_id='${activite_id}';`)
+    update: (id, fields) => {
+        const entries = Object.entries(fields);
+
+        const setClause = entries.map((key, value) => `${key} = ${value}`).join(', ');
+        const query = `UPDATE Activite SET (${setClause}) WHERE id = ${id};`;
+
+
+        return get(query);
+    },
+
+    delete: id => get(`DELETE FROM Activite WHERE id ='${id}'`),
+    getHistory : id => get(`select * from MessageChat WHERE activite_id='${id}' ORDER BY date_envoi;`),
+    sendMessage : (id,auteur_id,contenu) => get(`insert into MessageChat (auteur_id,activite_id,contenu) values('${id}','${auteur_id}','${contenu}');`),
+
+    getNote:(activite_id)=> get(`SELECT * FROM NoteActivite WHERE activite_id='${activite_id}';`)
    
 };
 
@@ -107,17 +104,21 @@ module.exports.activites = {
 
 
 module.exports.registrations = {
-    update: (utilisateur_id, activite_id) => 
-        run(`INSERT INTO InscriptionActivite 
-             (utilisateur_id, activite_id, statut, date_demande) 
-             VALUES ('${utilisateur_id}', '${activite_id}', 'en_attente', datetime('now'))`),
-    getActiviteById:(id)=> run(`SELECT * FROM inscription_activite WHERE activite_id='${id}';`),
-    validerourefuser:(id,statut)=> run(`UPDATE inscription_activite SET statut='${statut},date_traitement=datetime('now') WHERE id=${id};`),
-    supprimer:(id)=> run(`DELETE FROM inscription_activite WHERE id='${id}' AND statut='en_attente';`)
+    addRegistration: (utilisateur_id, activite_id) => 
+        get(`INSERT INTO InscriptionActivite 
+             (utilisateur_id, activite_id, statut)
+             VALUES ('${utilisateur_id}', '${activite_id}', 'en_attente');`),
+
+    byId:(id)=> all(`SELECT * FROM InscriptionActivite WHERE activite_id='${id}';`),
+    checkRegisteration: (id, statut) =>
+        get(`UPDATE InscriptionActivite SET statut='${statut}', date_traitement=CURRENT_TIMESTAMP WHERE id=${id};`),
+    delete : (id)=> get(`DELETE FROM InscriptionActivite WHERE id='${id}' AND statut='en_attente';`)
 };
+
+
 module.exports.ratings ={
     soumettrenote:(utilisateur_id,activite_id,note,commentaire)=>
-        run(`INSERT INTO NoteActivite (utilisateur_id,activite_id,note,commentaire,date) VALUES('${utilisateur_id}', '${activite_id}', '${note}','${commentaire}', datetime('now'))`),
+        get(`INSERT INTO NoteActivite (utilisateur_id,activite_id,note,commentaire) VALUES('${utilisateur_id}', '${activite_id}', '${note}','${commentaire}');`),
 }
 
 
@@ -127,12 +128,13 @@ module.exports.notifications={
 
 module.exports.follows = {
     suivreorganisateur:(utilisateur_id,organisateur_id)=>
-        run(`INSERT INTO SuiviOrganisateur(utilisateur_id,organisateur_id,date_suivi) VALUES ('${utilisateur_id}','${organisateur_id}',datetime('now'));`),
+        get(`INSERT INTO SuiviOrganisateur(utilisateur_id,organisateur_id) VALUES ('${utilisateur_id}','${organisateur_id}');`),
 
     sedesabonner:(utilisateur_id,organisateur_id) =>
-        run(`DELETE FROM suivi_organisateur WHERE utilisateur_id='${utilisateur_id}' AND organisateur_id='${organisateur_id}'`)
+        get(`DELETE FROM SuiviOrganisateur WHERE utilisateur_id='${utilisateur_id}' AND organisateur_id='${organisateur_id}';`)
 
 }
+
 
 
 
