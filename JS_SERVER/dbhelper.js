@@ -91,7 +91,8 @@ module.exports.activites = {
    supprimerById: id =>
         run(`DELETE FROM Activite WHERE id ='${id}'`),
    historiquechat : id => run(`select * from MessageChat WHERE activite_id='${id}' ORDER BY date_envoi;`),
-   envoyermessage : (id,auteur_id,contenu) => run(`insert into MessageChat (auteur_id,activite_id,contenu,date_envoi) values('${id}','${auteur_id}','${contenu}',datetime('now')`)
+   envoyermessage : (id,auteur_id,contenu) => run(`insert into MessageChat (auteur_id,activite_id,contenu,date_envoi) values('${id}','${auteur_id}','${contenu}',datetime('now')`),
+   recupererNote:(activite_id)=> run(`utilisateur_id,note,commentaire,date FROM NoteActivite WHERE activite_id='${activite_id}';`)
    
 };
 
@@ -111,5 +112,20 @@ module.exports.ratings ={
     soumettrenote:(utilisateur_id,activite_id,note,commentaire)=>
         run(`INSERT INTO NoteActivite (utilisateur_id,activite_id,note,commentaire,date) VALUES('${utilisateur_id}', '${activite_id}', '${note}','${commentaire}', datetime('now'))`),
 }
+
+
+module.exports.notifications={
+    byId:(utilisateur_id) => run (`SELECT * FROM Notification WHERE utilisateur_id='${utilisateur_id}' ORDER BY date_notif DESC;`)
+}
+
+module.exports.follows = {
+    suivreorganisateur:(utilisateur_id,organisateur_id)=>
+        run(`INSERT INTO SuiviOrganisateur(utilisateur_id,organisateur_id,date_suivi) VALUES ('${utilisateur_id}','${organisateur_id}',datetime('now'));`),
+
+    sedesabonner:(utilisateur_id,organisateur_id) =>
+        run(`DELETE FROM suivi_organisateur WHERE utilisateur_id='${utilisateur_id}' AND organisateur_id='${organisateur_id}'`)
+
+}
+
 
 

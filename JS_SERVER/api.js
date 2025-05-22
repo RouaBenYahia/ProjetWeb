@@ -230,6 +230,48 @@ module.exports = (passport) => {
             });
     })
 
+    app.get('/activities/:id',ensureAuthenticated,(req,res)=>{
+        const activite_id=decodeURI(req.params.id);
+        dbHelper.activites.recupererNote(activite_id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
+    app.get('/notifications',(req,res)=>{
+        const utilisateur_id = req.body.utilisateur_id;
+        dbHelper.notifications.byId(utilisateur_id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
+    app.post('/follows',(req,res)=>{
+        const utilisateur_id =req.body.utilisateur_id;
+        const organisateur_id = req.body.organisateur_id;
+        dbHelper.follows.suivreorganisateur( utilisateur_id,organisateur_id )
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
+    app.delete('/follows',(req,res)=>{
+        const utilisateur_id =req.body.utilisateur_id;
+        const organisateur_id = req.body.organisateur_id;
+        dbHelper.follows.sedesabonner(utilisateur_id,organisateur_id)
+        .then(resultat=>res.status.json(resultat))
+        .catch(err => {
+                console.error(err);
+                res.status(500).json({ success: false, message: 'Database error' });
+            });
+    })
+
 
 
 
