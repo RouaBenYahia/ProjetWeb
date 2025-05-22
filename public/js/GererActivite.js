@@ -8,7 +8,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  function GererActivite(event){
+function GererActivite(event){
     event.preventDefault();
 
     //récuperation des vaeurs du form
