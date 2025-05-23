@@ -4,13 +4,15 @@
 
 // Le script principal de notre application single page
 // Celui-ci effectue le routing coté client (et d'autres choses)
-
+import page from 'page';
 // Notre objet contexte, qui contiendra toutes les données
 // pour les templates Mustache
 let context = {'user': sessionStorage.getItem("user")};
 
-// fonction utilitaire permettant de faire du 
+// fonction utilitaire permettant de faire du
 // lazy loading (chargement à la demande) des templates
+
+
 const templates = (() => {
     let templates = {};
     return function load(url) {
@@ -27,7 +29,7 @@ const templates = (() => {
     }
 })();
 
-// Fonction utilitaire qui permet de charger en parallèle les 
+// Fonction utilitaire qui permet de charger en parallèle les
 // différents "partial" (morceaux de template. Ex: header)
 const loadPartials = (() => {
     let partials;
@@ -49,7 +51,7 @@ const loadPartials = (() => {
 })();
 
 // Route pour la page d'admin
-page('admin', async function () {
+page('/admin', async function () {
     // Si on n'est pas authentifé, on affiche la page de login
     if (context.user == null) {
         page('/login');
@@ -63,12 +65,12 @@ page('admin', async function () {
 });
 
 // route pour la page d'authentification des utilisateurs
-page('login', async function () {
-    // pas besoin de faire de await sur cet appel puisqu'il n'y a pas d'autre 
+page('/login', async function () {
+    // pas besoin de faire de await sur cet appel puisqu'il n'y a pas d'autre
     // traitement ensuite
     renderLoginPage(context);
 
-    // fonction interne d'affichage de la page 
+    // fonction interne d'affichage de la page
     async function renderLoginPage(context) {
         // On rend le template
         await renderTemplate(templates('/public/templates/login.mustache'), context);
@@ -78,23 +80,27 @@ page('login', async function () {
         cancel_btn.addEventListener('click', function () {
             page('/');
         });
-        const login_btn = document.querySelector('#login-btn');
+        const login_btn = document.getElementById('#login-btn');
         login_btn.addEventListener('click', async function () {
             // Récupération du login et du mot de passe
             const username = document.querySelector('input[placeholder="username"]').value;
             console.log('username: ' + username);
             const password = document.querySelector('input[placeholder="password"]').value;
             let result;
+            console.log(username, password)
             try {
                 // On fait ensuite un fetch sur l'api pour s'authentifier
-                result = await fetch('api/login', {
+                result = await fetch('http://localhost:3000/api/auth/login', {
                     headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8',
+                        'Content-Type': 'application/json',
                     },
                     method: 'POST',
-                    body: 'username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password),
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
                 });
+
             }
             catch (e) {
                 console.error(e);
