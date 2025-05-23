@@ -189,9 +189,10 @@ const activites= [
   }
 
 
-  function showPopup(activities) {
+  async function showPopup(activities) {
+  
   const activity = activities[0]; 
-
+  
   const couleur = typeCouleur[activity.type] || '#000';
   const emoji = typeEmoji[activity.type] || '❓';
 
@@ -206,13 +207,14 @@ const activites= [
   const tbody = document.getElementById('popup-table-body');
   tbody.innerHTML = "";
 
-  activities.forEach(act => {
+  activities.forEach( async act  =>  {
+    const user = await fetch('http://localhost:3000/api/users'+act.organisateur_id);
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${act.date.substring(0,10)}</td>
       <td>${act.date.substring(11,16)}</td>
       <td>${act.lieu}</td>
-      <td>${act.organisateur_id}</td>
+      <td>${user.user.nom} + ${user.user.prenom}</td>
       <td> <a class="link" href="#" onclick="showMoreInfo('${encodeURIComponent(act.description)}')">Voir plus</a></td>
       <td> <button id="btn" onclick="joined(this)">Rejoindre</button> </td>
       
