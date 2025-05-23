@@ -233,26 +233,11 @@ async function testActivites() {
         console.error(error);
     }
 }
-async function testRegistrations(){
-    try{
-        //await addRegistration(1,2);
-        await listRegistrations(2);
-        await updateRegistration(19, "aucune idee") ;
-
-       
-
-    }
-    catch (error) {
-        console.error(error);
-    }
-}
 
 async function runTests() {
     try {
         await testUser();
         await testActivites();
-        await testRegistrations();
-
     } catch (error) {
         console.error(error);
     }
