@@ -1,0 +1,153 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header{
+
+    background-color: #000;
+    color: #fff;
+    padding: 10px 30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+header h1{
+    margin-left: 0;
+    text-align: center;
+    padding-top: 1rem;
+
+}
+
+header section{
+    gap: 0;
+    display: flex;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+  }
+
+ul li{
+    text-decoration: none;
+}
+
+li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+header nav a:hover {
+    color: #4400f0;
+}
+
+
+header img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding-top: 0.5rem;
+}
+
+main{
+    align-items: center;
+    padding-top: 200px;
+
+}
+
+main h2{
+    text-align: center;
+    color: black;
+    font-weight: bold;
+
+}
+
+main section{
+    display: flex;
+    gap: 20px;
+    padding-top: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+}
+
+main section p{
+   margin-left: 20rem;
+   width: 300px;
+   max-width: 400px;
+   font-weight: 500;
+
+}
+main img{
+    width: 300px;
+    height: 200px;
+    border-radius: 5%;
+    margin-right: 20rem;
+}
+
+main #buttons{
+    justify-content: center;
+    font-size: 16px;
+    padding-bottom: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#buttons #rej {
+    width: 200px;
+    height: 50px;
+    background-color: #2f53ff;
+    color: white;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    margin-right: 20px;
+
+}
+
+#buttons #cre {
+    background-color: #28a745;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    width: 200px;
+    height: 50px;
+    background-color: #34f58c; /* vert clair */
+    color: white;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+
+}
+
+#buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+}
