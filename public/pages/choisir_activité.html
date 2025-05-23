@@ -39,23 +39,14 @@
         <option>Jours</option>
       </select>
 
-      <p>Filtrer les activités par types et par lieux.</p>
+      <p>Trier les activités</p>
+      <select id="tri" onchange="chargerActivites()">
+  <option value="">Trier par</option>
+  <option value="type">Type</option>
+  <option value="date">Date</option>
+  <option value="price">Prix</option>
+</select>
 
-      <select id="types">
-        <option>Types</option>
-      </select>
-
-      <select id="villes">
-        <option>Villes</option>
-      </select>
-
-      <select id="sites">
-        <option>Sites</option>
-      </select>
-
-      <select id="localisations">
-        <option>Localisations</option>
-      </select>
 
       <h4 class="reset" onclick="resetFilters()">Effacer la recherche</h4>
     </div>
@@ -67,6 +58,8 @@
           <tr>
             <th>Activités</th>
             <th>Types</th>
+            <th>Prix</th>
+            <th>Nombre de place</th>
             <th>Actions</th>
           </tr>
         </thead>

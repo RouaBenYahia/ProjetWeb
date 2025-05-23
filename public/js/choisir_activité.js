@@ -1,95 +1,144 @@
-const activites = [
-      { couleur :"red", 
-        nom: "Athlétisme", 
-        type: "Activité de la Forme",
-        image :"https://media.istockphoto.com/id/184629980/fr/photo/coureurs-%C3%A0-la-ligne-de-d%C3%A9part-sur-une-piste.jpg?s=612x612&w=0&k=20&c=5KTz6MJ6qqYD2h4VLaM2idqvkl7ufvWfWRWhMa433nU=",
-        slots: [
-        {
-          jour: "Mercredi",
-          horaires: "18:00 - 20:00",
-          adresse: "Polytech",
-          description : "ca va etre bien",
-          organisateur: "Lucas Dubois"
-        },
-        {
-          jour: "Jeudi",
-          horaires: "12:00 - 14:00",
-          adresse: "INSPE",
-          description : "L’activité du jour est le saut en hauteur, rendez-vous en tenues directemement dans le gymnase car les vestiaires sont pour le moment en travaux.",
-          organisateur: "Lucas Dubois"
-        }
-      ], emoji: "🏃"
-      },
+const typeCouleur = {
+  "Sport": "#1E90FF",      
+  "Art": "#FF69B4",        
+  "Musique": "#32CD32",    
+  "Tech": "#FFA500",       
+  "Cuisine": "#8A2BE2",    
+  "Loisir": "#FF4500",
+};
 
-      { couleur :"green",nom: "Badminton", type: "Sport de Raquettes", emoji: "🏸" },
-      { couleur :"blue",nom: "Pic-nic", type: "Loisirs extérieurs", emoji: "🧺" },
-      { couleur :"yellow",nom: "Sortie au bar", type: "Loisirs extérieurs", emoji: "🍹" },
-    ];
+const typeEmoji = {
+  "Sport": "🏃‍♂️",
+  "Art": "🎨",
+  "Musique": "🎵",
+  "Tech": "💻",
+  "Cuisine": "🍳",
+  "Loisir": "🎲",
+};
 
-    function chargerActivites() {
+
+
+
+ async function chargerActivites() {
+  const activites = await fetch("http://localhost:3000/api/activities");
   const tbody = document.getElementById("activite-list");
   tbody.innerHTML = "";
 
-  activites.forEach((act, index) => {
+  const triCritere = document.getElementById("tri")?.value || "";
+  
+  const groupes = {};
+  activites.forEach(act => {
+    const key = `${act.titre}_${act.type}`;
+    if (!groupes[key]) {
+      groupes[key] = [];
+    }
+    groupes[key].push(act);
+  });
+
+  let groupesArray = Object.values(groupes);
+
+  if (triCritere === "type") {
+    groupesArray.sort((a, b) => a[0].type.localeCompare(b[0].type));
+  } else if (triCritere === "date") {
+    groupesArray.sort((a, b) => {
+      const dateA = new Date(a[0].date);
+      const dateB = new Date(b[0].date);
+      return dateA - dateB;
+    });
+  } else if (triCritere === "price") {
+  groupesArray.sort((a, b) => {
+    // Extraire les prix en supprimant "€" ou "Gratuit"
+    const prixA = a[0].price.toLowerCase() === "gratuit" ? 0 : parseFloat(a[0].price.replace(/[^\d.]/g, "")) || 0;
+    const prixB = b[0].price.toLowerCase() === "gratuit" ? 0 : parseFloat(b[0].price.replace(/[^\d.]/g, "")) || 0;
+    return prixA - prixB;
+  });
+
+}
+
+
+  // Afficher les lignes
+  groupesArray.forEach(group => {
+    const act = group[0];
+    const couleur = typeCouleur[act.type] || "#000";
+    const emoji = typeEmoji[act.type] || "❓";
+
     const row = document.createElement("tr");
-    row.style.borderLeft = `6px solid ${act.couleur}`;
+    row.style.borderLeft = `6px solid ${couleur}`;
     row.innerHTML = `
-      <td>${act.emoji} ${act.nom}</td>
-      <td>${act.type}</td>
-      <td><span class="eye-icon" data-index="${index}">👁️</span></td>
+      <td>${emoji} ${act.titre}</td>
+      <td>${act.type || ''}</td>
+      <td>${act.price || ''}</td>
+      <td>${act.slots || ''}</td>
+      <td><span class="eye-icon" data-titre="${act.titre}" data-type="${act.type}">👁️</span></td>
     `;
     tbody.appendChild(row);
   });
 
+  // Gérer le clic sur 👁️ pour afficher toutes les activités du groupe
   document.querySelectorAll(".eye-icon").forEach(icon => {
     icon.addEventListener("click", (e) => {
-      const index = e.target.getAttribute("data-index");
-      fetchAndShowActivity(activites[index]);
+      const titre = e.target.getAttribute("data-titre");
+      const type = e.target.getAttribute("data-type");
+      const group = activites.filter(act => act.titre === titre && act.type === type);
+      fetchAndShowActivities(group);
     });
   });
 }
+
+
     function resetFilters() {
       document.querySelectorAll("select").forEach(select => select.selectedIndex = 0);
+      chargerActivites();
     }
 
     window.onload = chargerActivites;
 
-    async function fetchAndShowActivity(activity) {
-    const fetchedActivity = await new Promise(resolve => {
-      setTimeout(() => resolve(activity), 300); 
+    async function fetchAndShowActivities(groupedActivities) {
+    const fetchedActivities = await new Promise(resolve => {
+    setTimeout(() => resolve(groupedActivities), 300);
     });
-    showPopup(fetchedActivity);
+    showPopup(fetchedActivities);
   }
 
-    function showPopup(activity) {
-      console.log(activity)
-      // Flouter l'arrière-plan
-      document.getElementById('header').classList.add('blurred');
-      document.getElementById('main').classList.add('blurred');
-      document.getElementById('popup-overlay').style.display = 'flex';
 
-      // Remplir les données 
-      document.getElementById('rond').style.backgroundColor = activity.couleur;
-      document.getElementById('popup-title').textContent = activity.nom;
-      document.getElementById('popup-image').style.backgroundImage = `url(${activity.image})`;
+  function showPopup(activities) {
+  const activity = activities[0]; 
 
-      const tbody = document.getElementById('popup-table-body');
-      tbody.innerHTML = ""; // Reset
-      activity.slots.forEach(slot => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${slot.jour}</td>
-          <td>${slot.horaires}</td>
-          <td>${slot.adresse}</td>
-          <td>${slot.organisateur}</td>
-          <td>
-            <a class="link" href="#" onclick="showMoreInfo('${encodeURIComponent(slot.description)}')">Voir plus</a>
-            <button class="btn">Demander à rejoindre</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
+  const couleur = typeCouleur[activity.type] || '#000';
+  const emoji = typeEmoji[activity.type] || '❓';
+
+  document.getElementById('header').classList.add('blurred');
+  document.getElementById('main').classList.add('blurred');
+  document.getElementById('popup-overlay').style.display = 'flex';
+
+  document.getElementById('rond').style.backgroundColor = couleur;
+  document.getElementById('popup-title').textContent = `${emoji} ${activity.titre}`;
+  document.getElementById('popup-image').style.backgroundImage = `url(${activity.image})`;
+
+  const tbody = document.getElementById('popup-table-body');
+  tbody.innerHTML = "";
+
+  activities.forEach(act => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${act.date}</td>
+      <td>${act.heure}</td>
+      <td>${act.lieu}</td>
+      <td>${act.organisateur_id}</td>
+      <td> <a class="link" href="#" onclick="showMoreInfo('${encodeURIComponent(act.description)}')">Voir plus</a></td>
+      <td> <button id="btn" onclick="joined()">Rejoindre</button> </td>
+      
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+  function joined(){
+    console.log("salut chef !");
+    const bouton = document.getElementById("btn");
+    bouton.textContent="Rejoins ! ";
+    bouton.style.backgroundColor="#2eb137";
+  }
 
     function closePopup() {
       document.getElementById('popup-overlay').style.display = 'none';
