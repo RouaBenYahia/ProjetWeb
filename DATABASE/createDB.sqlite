@@ -66,3 +66,10 @@ CREATE TABLE Activite (
     organisateur_id INTEGER REFERENCES Utilisateur(id),
     date_creation TEXT DEFAULT CURRENT_TIMESTAMP
 );
+
+
+INSERT INTO Utilisateur (nom, prenom, pseudo, mot_de_passe, email, age, centre_interet)
+VALUES ('Dupont', 'Alice', 'alice01', 'motdepasse1', 'alice@example.com', 25, 'lecture');
+
+INSERT INTO Utilisateur (nom, prenom, pseudo, mot_de_passe, email, age, centre_interet)
+VALUES ('Martin', 'Bob', 'bob02', 'motdepasse2', 'bob@example.com', 30, 'sport');
