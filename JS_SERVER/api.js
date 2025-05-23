@@ -133,7 +133,7 @@ module.exports = (passport) => {
         const activite_id = req.body.activite_id;
 
         dbHelper.registrations.addRegistration(utilisateur_id, activite_id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
 
     })
@@ -142,7 +142,7 @@ module.exports = (passport) => {
         const id = decodeURI(req.params.id);
 
         dbHelper.registrations.byId(id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 
@@ -151,7 +151,7 @@ module.exports = (passport) => {
         const activite_id= req.params.activite_id;
 
         dbHelper.registrations.checkRegisteration(id,activite_id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 
@@ -159,7 +159,7 @@ module.exports = (passport) => {
         const id = decodeURI(req.params.id);
 
         dbHelper.registrations.delete(id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 
@@ -167,7 +167,7 @@ module.exports = (passport) => {
         const id = decodeURI(req.params.id);
 
         dbHelper.activites.getHistory(id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
 
     })
@@ -178,7 +178,7 @@ module.exports = (passport) => {
         const contenu = req.body.contenu;
 
         dbHelper.activites.sendMessage(id,auteur_id,contenu)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
 
     })
@@ -189,14 +189,14 @@ module.exports = (passport) => {
         const commentaire = req.body.commentaire;
 
         dbHelper.ratings.soumettrenote(utilisateur_id,activite_id,note,commentaire)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 
     app.get('/activities/:id',ensureAuthenticated,(req, res, next) => {
         const activite_id=decodeURI(req.params.id);
         dbHelper.activites.recupererNote(activite_id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 
@@ -204,7 +204,7 @@ module.exports = (passport) => {
         const utilisateur_id = req.body.utilisateur_id;
 
         dbHelper.notifications.byId(utilisateur_id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 
@@ -213,7 +213,7 @@ module.exports = (passport) => {
         const organisateur_id = req.body.organisateur_id;
 
         dbHelper.follows.suivreorganisateur( utilisateur_id,organisateur_id )
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 
@@ -222,7 +222,7 @@ module.exports = (passport) => {
         const organisateur_id = req.body.organisateur_id;
 
         dbHelper.follows.sedesabonner(utilisateur_id,organisateur_id)
-            .then(resultat=>res.status.json(resultat))
+            .then(resultat=>res.status(200).json(resultat))
             .catch(err => next(err));
     })
 

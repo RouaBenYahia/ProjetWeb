@@ -227,8 +227,22 @@ async function testActivites() {
         await updateActivity(2); // Modifier la 2
         await deleteActivity(1); // Supprimer la première acitivité
         await activityById(2);
+    
 
     } catch (error) {
+        console.error(error);
+    }
+}
+async function testRegistrations(){
+    try{
+        //await addRegistration(1,2);
+        await listRegistrations(2);
+        await updateRegistration(19, "aucune idee") ;
+
+       
+
+    }
+    catch (error) {
         console.error(error);
     }
 }
@@ -237,6 +251,8 @@ async function runTests() {
     try {
         await testUser();
         await testActivites();
+        await testRegistrations();
+
     } catch (error) {
         console.error(error);
     }
