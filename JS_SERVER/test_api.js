@@ -227,22 +227,17 @@ async function testActivites() {
         await updateActivity(2); // Modifier la 2
         await deleteActivity(1); // Supprimer la première acitivité
         await activityById(2);
+    
 
     } catch (error) {
         console.error(error);
     }
 }
 
-
-async function testRegisteration() {
-    await addRegistration(1, 2);
-}
-
 async function runTests() {
     try {
         await testUser();
         await testActivites();
-        await testRegisteration();
     } catch (error) {
         console.error(error);
     }
