@@ -233,10 +233,16 @@ async function testActivites() {
     }
 }
 
+
+async function testRegisteration() {
+    await addRegistration(1, 2);
+}
+
 async function runTests() {
     try {
         await testUser();
         await testActivites();
+        await testRegisteration();
     } catch (error) {
         console.error(error);
     }
