@@ -226,7 +226,7 @@ async function testActivites() {
 
         await updateActivity(2); // Modifier la 2
         await deleteActivity(1); // Supprimer la première acitivité
-        await listActivities();
+        await activityById(2);
 
     } catch (error) {
         console.error(error);
