@@ -34,6 +34,7 @@ module.exports = (passport) => {
 
         dbHelper.users.addUser(nom, prenom, username, password, email, age, centre_interets)
             .then(result => {
+                console.log("add user" + result)
                 if(result) res.status(201).json({ success: true});
                 else res.status(400).json({ success: false});
             })
@@ -73,10 +74,7 @@ module.exports = (passport) => {
                 }
                 res.status(200).json({ success: true, user });
             })
-            .catch(err => {
-                console.error(err);
-                res.status(500).json({ success: false, message: 'Database error' });
-            });
+            .catch(err => next(err));
     });
 
     app.get('/activities', ensureAuthenticated, (req, res, next) => {

@@ -39,102 +39,124 @@ const db = new sqlite3.Database('./DATABASE/Database.db', sqlite3.OPEN_CREATE | 
 });
 
 // Rend la fonction get de l'api sqlite compatible avec les promesses
-const get = sql => 
+const get = (sql, params = []) => 
     new Promise((resolve, reject) => 
-        db.get(sql, (err, rows) => err ? reject(err) : resolve(rows))
+        db.get(sql, params, (err, rows) => err ? reject(err) : resolve(rows))
 );
 
-const all = sql => 
+const all = (sql, params = []) => 
     new Promise((resolve, reject) => 
-        db.all(sql, (err, rows) => err ? reject(err) : resolve(rows))
+        db.all(sql, params, (err, rows) => err ? reject(err) : resolve(rows))
 );
+
+const run = (sql, params = []) => 
+  new Promise((resolve, reject) => {
+    db.run(sql, params, function(err) {
+        if (err) {
+            return reject(err);
+        } else {
+            resolve({ lastID: this.lastID, changes: this.changes });
+        }
+    });
+});
+
 
 
 module.exports.users = {
-    byUsername: pseudo => get(`select * from Utilisateur where pseudo = '${pseudo}';`),
-    byId: id => get(`select * from Utilisateur where id = ${id};`),
-    byName: (lastName, firstName) => get(`select * from Utilisateur where nom='${lastName}' and prenom='${firstName}';`),
-    all: () => all('select * from Utilisateur;'),
+    byUsername: pseudo => get(`SELECT * FROM Utilisateur WHERE pseudo = ?;`, [pseudo]),
+    byId: id => get(`SELECT * FROM Utilisateur WHERE id = ?;`, [id]),
+    byName: (lastName, firstName) => get(`SELECT * FROM Utilisateur WHERE nom = ? AND prenom = ?;`, [lastName, firstName]),
+    all: () => all('SELECT * FROM Utilisateur;'),
 
-    // Méthode pour ajouter un utilisateur
     addUser: async (nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) => {
-
-        // Hachage du mdp
         const hashedPassword = await hashManager.hash(mot_de_passe);
-        const usernameAlreadyExists = await get(`select * from Utilisateur where pseudo="${pseudo}";`)
-        
-        const query = `INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) 
-                        VALUES ("${nom}", "${prenom}", "${pseudo}", "${hashedPassword}", "${email}", ${age}, "${centre_interet}");`;
+        const usernameAlreadyExists = await get(`SELECT * FROM Utilisateur WHERE pseudo = ?;`, [pseudo]);
 
-        return usernameAlreadyExists ? null : get(query);
+        if (usernameAlreadyExists) {
+            return null; // pseudo déjà utilisé
+        }
+
+        const result = await run(
+            `INSERT INTO Utilisateur(nom, prenom, pseudo, mot_de_passe, email, age, centre_interet) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            [nom, prenom, pseudo, hashedPassword, email, age, centre_interet]
+        );
+
+        return !!result.changes;
     }
 };
 
 
 module.exports.activites = {
-    all: () => all('select * from Activite'),
-    byId: id => get(`select * from Activite where id = ${id};`),
+    all: () => all('SELECT * FROM Activite'),
+    byId: id => get(`SELECT * FROM Activite WHERE id = ?;`, [id]),
 
     addActivite: (titre, desc, lieu, slots, prix, date, organisateur_id) => {
         const query = `INSERT INTO Activite(titre, description, lieu, slots, prix, date, organisateur_id) 
-                        VALUES ("${titre}", "${desc}", "${lieu}", "${slots}", "${prix}", "${date}", "${organisateur_id}");`;
-
-        return get(query);
+                        VALUES (?, ?, ?, ?, ?, ?, ?);`;
+        return run(query, [titre, desc, lieu, slots, prix, date, organisateur_id]);
     },
 
     update: (id, fields) => {
         const entries = Object.entries(fields);
+        const setClause = entries.map(([key]) => `${key} = ?`).join(', ');
+        const values = entries.map(([, value]) => value);
 
-        const setClause = entries.map((key, value) => `${key} = ${value}`).join(', ');
-        const query = `UPDATE Activite SET (${setClause}) WHERE id = ${id};`;
-
-
-        return get(query);
+        const query = `UPDATE Activite SET ${setClause} WHERE id = ?;`;
+        return run(query, [...values, id]);
     },
 
-    delete: id => get(`DELETE FROM Activite WHERE id ='${id}'`),
-    getHistory : id => get(`select * from MessageChat WHERE activite_id='${id}' ORDER BY date_envoi;`),
-    sendMessage : (id,auteur_id,contenu) => get(`insert into MessageChat (auteur_id,activite_id,contenu) values('${id}','${auteur_id}','${contenu}');`),
+    delete: id => run(`DELETE FROM Activite WHERE id = ?;`, [id]),
+    getHistory: id => all(`SELECT * FROM MessageChat WHERE activite_id = ? ORDER BY date_envoi;`, [id]),
+    sendMessage: (id, auteur_id, contenu) => run(`INSERT INTO MessageChat (activite_id, auteur_id, contenu) VALUES (?, ?, ?);`, [id, auteur_id, contenu]),
 
-    getNote:(activite_id)=> get(`SELECT * FROM NoteActivite WHERE activite_id='${activite_id}';`)
-   
+    getNote: activite_id => get(`SELECT * FROM NoteActivite WHERE activite_id = ?;`, [activite_id])
 };
-
-
 
 
 module.exports.registrations = {
-    addRegistration: (utilisateur_id, activite_id) => 
-        get(`INSERT INTO InscriptionActivite 
-             (utilisateur_id, activite_id, statut)
-             VALUES ('${utilisateur_id}', '${activite_id}', 'en_attente');`),
+    addRegistration: (utilisateur_id, activite_id) => run(
+        `INSERT INTO InscriptionActivite (utilisateur_id, activite_id, statut) VALUES (?, ?, 'en_attente');`,
+        [utilisateur_id, activite_id]
+    ),
 
-    byId:(id)=> all(`SELECT * FROM InscriptionActivite WHERE activite_id='${id}';`),
-    checkRegisteration: (id, statut) =>
-        get(`UPDATE InscriptionActivite SET statut='${statut}', date_traitement=CURRENT_TIMESTAMP WHERE id=${id};`),
-    delete : (id)=> get(`DELETE FROM InscriptionActivite WHERE id='${id}' AND statut='en_attente';`)
+    byId: id => all(`SELECT * FROM InscriptionActivite WHERE activite_id = ?;`, [id]),
+
+    checkRegisteration: (id, statut) => run(
+        `UPDATE InscriptionActivite SET statut = ?, date_traitement = CURRENT_TIMESTAMP WHERE id = ?;`,
+        [statut, id]
+    ),
+
+    delete: id => run(
+        `DELETE FROM InscriptionActivite WHERE id = ? AND statut = 'en_attente';`,
+        [id]
+    )
 };
 
 
-module.exports.ratings ={
-    soumettrenote:(utilisateur_id,activite_id,note,commentaire)=>
-        get(`INSERT INTO NoteActivite (utilisateur_id,activite_id,note,commentaire) VALUES('${utilisateur_id}', '${activite_id}', '${note}','${commentaire}');`),
-}
+module.exports.ratings = {
+    soumettrenote: (utilisateur_id, activite_id, note, commentaire) => run(
+        `INSERT INTO NoteActivite (utilisateur_id, activite_id, note, commentaire) VALUES (?, ?, ?, ?);`,
+        [utilisateur_id, activite_id, note, commentaire]
+    )
+};
 
 
-module.exports.notifications={
-    byId:(utilisateur_id) => run (`SELECT * FROM Notification WHERE utilisateur_id='${utilisateur_id}' ORDER BY date_notif DESC;`)
-}
+module.exports.notifications = {
+    byId: utilisateur_id => all(
+        `SELECT * FROM Notification WHERE utilisateur_id = ? ORDER BY date_notif DESC;`,
+        [utilisateur_id]
+    )
+};
+
 
 module.exports.follows = {
-    suivreorganisateur:(utilisateur_id,organisateur_id)=>
-        get(`INSERT INTO SuiviOrganisateur(utilisateur_id,organisateur_id) VALUES ('${utilisateur_id}','${organisateur_id}');`),
+    suivreorganisateur: (utilisateur_id, organisateur_id) => run(
+        `INSERT INTO SuiviOrganisateur(utilisateur_id, organisateur_id) VALUES (?, ?);`,
+        [utilisateur_id, organisateur_id]
+    ),
 
-    sedesabonner:(utilisateur_id,organisateur_id) =>
-        get(`DELETE FROM SuiviOrganisateur WHERE utilisateur_id='${utilisateur_id}' AND organisateur_id='${organisateur_id}';`)
-
-}
-
-
-
-
+    sedesabonner: (utilisateur_id, organisateur_id) => run(
+        `DELETE FROM SuiviOrganisateur WHERE utilisateur_id = ? AND organisateur_id = ?;`,
+        [utilisateur_id, organisateur_id]
+    )
+};
