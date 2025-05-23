@@ -55,7 +55,7 @@ const run = (sql, params = []) =>
         if (err) {
             return reject(err);
         } else {
-            resolve({ lastID: this.lastID, changes: this.changes });
+            resolve(this.changes);
         }
     });
 });
@@ -73,7 +73,7 @@ module.exports.users = {
         const usernameAlreadyExists = await get(`SELECT * FROM Utilisateur WHERE pseudo = ?;`, [pseudo]);
 
         if (usernameAlreadyExists) {
-            return null; // pseudo déjà utilisé
+            return -1; // pseudo déjà utilisé
         }
 
         const result = await run(
@@ -81,7 +81,7 @@ module.exports.users = {
             [nom, prenom, pseudo, hashedPassword, email, age, centre_interet]
         );
 
-        return !!result.changes;
+        return result; // 1 si la query fonctionne et 0 si erreur
     }
 };
 
@@ -90,10 +90,10 @@ module.exports.activites = {
     all: () => all('SELECT * FROM Activite'),
     byId: id => get(`SELECT * FROM Activite WHERE id = ?;`, [id]),
 
-    addActivite: (titre, desc, lieu, slots, prix, date, organisateur_id) => {
-        const query = `INSERT INTO Activite(titre, description, lieu, slots, prix, date, organisateur_id) 
-                        VALUES (?, ?, ?, ?, ?, ?, ?);`;
-        return run(query, [titre, desc, lieu, slots, prix, date, organisateur_id]);
+    addActivite: (titre, desc, lieu, slots, prix, date, type, image, organisateur_id) => {
+        const query = `INSERT INTO Activite(titre, description, lieu, slots, prix, date, type, image, organisateur_id) 
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);`;
+        return run(query, [titre, desc, lieu, slots, prix, date, type, image, organisateur_id]);
     },
 
     update: (id, fields) => {

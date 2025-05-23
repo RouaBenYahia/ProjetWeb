@@ -34,9 +34,9 @@ module.exports = (passport) => {
 
         dbHelper.users.addUser(nom, prenom, username, password, email, age, centre_interets)
             .then(result => {
-                console.log("add user" + result)
-                if(result) res.status(201).json({ success: true});
-                else res.status(400).json({ success: false});
+                if(result === 1) res.status(201).json({ success: true, message: 'OK'});
+                else if(result === 0) res.status(400).json({ success: false, message: 'ERROR'});
+                else res.status(400).json({ success: false, message: 'USER_ALREADY_EXISTS'});
             })
             .catch(err => next(err));
     });
@@ -103,8 +103,8 @@ module.exports = (passport) => {
         const image = req.body.image;
         const organisateur_id = req.body.organisateur_id;
         
-        dbHelper.activites.addActivites(titre, desc, lieu, slots, prix, date, type, image, organisateur_id)
-            .then(result => res.status(201).json({ success: true, user: result }))
+        dbHelper.activites.addActivite(titre, desc, lieu, slots, prix, date, type, image, organisateur_id)
+            .then(result => result === 1 ? res.status(201).json({ success: true, message:'OK'}) : res.status(400).json({ success: false, message:'ERROR'}))
             .catch(err => next(err));
     });
 
@@ -113,16 +113,17 @@ module.exports = (passport) => {
         const champsAModifier = req.body.champsAModifier;
 
         dbHelper.activites.update(id, champsAModifier)
-            .then(resultat => res.status(200).json(resultat))
+            .then(result => result === 1 ? res.status(200).json({ success: true, message:'OK'}) : res.status(400).json({ success: false, message:'ERROR'}))
             .catch(err => next(err));
 
     })
 
     app.delete('/activities/:id',ensureAuthenticated,(req, res, next) => {
         const id = decodeURI(req.params.id);
+
         dbHelper.activites.delete(id)
-        .then(resultat=>res.status.json(resultat))
-        .catch(err => next(err));
+            .then(result => result === 1 ? res.status(200).json({ success: true, message:'OK'}) : res.status(400).json({ success: false, message:'ERROR'}))
+            .catch(err => next(err));
 
     })
 
