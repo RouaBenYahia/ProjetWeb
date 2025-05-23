@@ -65,6 +65,20 @@ module.exports = (passport) => {
     });
 
 
+    app.get('/users/:id', ensureAuthenticated, (req, res, next) => {
+        const userId = decodeURI(req.params.id);
+
+        dbHelper.users.byId(userId)
+            .then(user => {
+                if (!user) {
+                    return res.status(404).json({ success: false, message: 'User not found' });
+                }
+                res.status(200).json({ success: true, user });
+            })
+            .catch(err => next(err));
+    });
+
+
     app.get('/users/me', ensureAuthenticated, (req, res, next) => {
         const userId = req.user.id;
         dbHelper.users.byId(userId)
@@ -86,7 +100,7 @@ module.exports = (passport) => {
 
     app.get('/activities/:activity_id', ensureAuthenticated, (req, res, next) => {
         const activity_id = decodeURI(req.params.activity_id);
-        
+
         dbHelper.activites.byId(activity_id)
             .then(liste => res.status(200).json(liste))
             .catch(err => next(err));
