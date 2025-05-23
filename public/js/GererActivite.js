@@ -1,5 +1,5 @@
 async function getLoggedInUser() {
-  const res = await fetch('/api/users/me', { credentials: 'include' });
+  const res = await fetch('http://localhost:3000/api/users/me', { credentials: 'include' });
   const data = await res.json();
   return data.success ? data.user : null;
 }
