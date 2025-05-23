@@ -8,7 +8,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  function GererActivite(event){
+function GererActivite(event){
     event.preventDefault();
 
     //récuperation des vaeurs du form
@@ -17,7 +17,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const lieu = form.querySelector('input[placeholder="Lieu"]').value.trim();
     const nbPlaces = form.querySelector('input[placeholder="Nombre de places disponibles"]').value.trim();
     const prix = form.querySelector('input[placeholder="Prix"]').value.trim();
+    const type = form.querySelector('input[placeholder="type"]').value.trim();
     const date = form.querySelector('input[placeholder="Date"]').value.trim();
+    const image = form.querySelector('input[type="file"]').value.trim();
 
     //validation
     if(!titre || !description || !lieu || isNaN(nbPlaces) || !prix || !date){
@@ -34,13 +36,15 @@ window.addEventListener("DOMContentLoaded", () => {
         lieu,
         slots: nbPlaces,
         price: prix,
+        type,
         date,
+        image,
         organisateur_id: user.id // si stocké lors du login
     };
 
 
     // Envoi à l’API backend
-    fetch("http://localhost:3000/api/activites", {
+    fetch("http://localhost:3000/api/activities", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -63,3 +67,4 @@ window.addEventListener("DOMContentLoaded", () => {
 
 
   }
+
