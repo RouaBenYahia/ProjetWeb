@@ -86,6 +86,7 @@ module.exports = (passport) => {
 
     app.get('/activities/:activity_id', ensureAuthenticated, (req, res, next) => {
         const activity_id = decodeURI(req.params.activity_id);
+        
         dbHelper.activites.byId(activity_id)
             .then(liste => res.status(200).json(liste))
             .catch(err => next(err));

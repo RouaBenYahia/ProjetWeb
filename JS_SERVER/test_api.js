@@ -52,6 +52,12 @@ async function listActivities() {
     console.log('\n---- liste activites ------\n', data);
 }
 
+async function activityById(id) {
+    const res = await fetchWithCookies(`${BASE_URL}/activities/${id}`);
+    const data = await res.json();
+    console.log(`\n---- activites par id : ${id}------\n`, data);
+}
+
 async function addActivity() {
     const res = await fetchWithCookies(`${BASE_URL}/activities`, {
         method: 'POST',
