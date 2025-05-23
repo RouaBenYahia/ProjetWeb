@@ -103,8 +103,8 @@ const activites= [
     date: "2025-06-09 08:00 ",
     organisateur_id: 5,
     type: "Sport",
-    image: "yoga.jpg"
-  }
+    image: "https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    }
 ];
 
 
@@ -208,13 +208,16 @@ const activites= [
   tbody.innerHTML = "";
 
   activities.forEach( async act  =>  {
-    const user = await fetch('http://localhost:3000/api/users'+act.organisateur_id);
+    const user = await fetch('http://localhost:3000/api/users/'+act.organisateur_id);
+    console.log("test 1");
+    const user1= user.json();
+    console.log(user1);
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${act.date.substring(0,10)}</td>
       <td>${act.date.substring(11,16)}</td>
       <td>${act.lieu}</td>
-      <td>${user.user.nom} + ${user.user.prenom}</td>
+      <td>${user1.prenom} ${user.nom} </td>
       <td> <a class="link" href="#" onclick="showMoreInfo('${encodeURIComponent(act.description)}')">Voir plus</a></td>
       <td> <button id="btn" onclick="joined(this)">Rejoindre</button> </td>
       

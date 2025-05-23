@@ -14,8 +14,8 @@
         <section>
            <nav>
             <a href ="Acceuil.html">Acceuil</a>
-            <a href ="Messages.html">Mes chats</a>
-            <a href ="choisir_activité.html">choisir une activité</a>
+            <a href ="Messages.html" >Mes chats</a>
+            <a href ="choisir_activité.html" style="text-decoration: underline;">choisir une activité</a>
             <a href ="créer_activité.html">créer une activité</a>
            </nav>
         </section>
@@ -28,30 +28,7 @@
     <li>
   <div class="container">
     <div class="sidebar">
-      <h2>Filtres</h2>
-      <p>Sélectionnez une année ainsi que le mois pour l'activité.</p>
-
-      <select id="annee">
-        <option>Année 2024-2025</option>
-      </select>
-
-      <select id="Mois">
-        <option value="1">Janvier</option>
-        <option value="2">Fevrier</option>
-        <option value="3">Mars</option>
-        <option value="4">Avril</option>
-        <option value="5">Mai</option>
-        <option value="6">Juin</option>
-        <option value="7">juillet</option>
-        <option value="8">Août</option>
-        <option value="9">Septembre</option>
-        <option value="10">Octobre</option>
-        <option value="11">Novembre</option>
-        <option value="12">Décembre</option>
-
-      </select>
-
-      <p>Trier les activités</p>
+      <h2>Trier les activités</h2>
       <select id="tri" onchange="chargerActivites()">
   <option value="">Trier par</option>
   <option value="type">Type</option>
@@ -118,9 +95,7 @@
         <span class="popup2-close" onclick="closeMoreInfoPopup()">✖️</span>
       </div>
       <div class="popup2-body">
-        <p id="more-info-text">
-          L’activité du jour est le saut en hauteur, rendez-vous en tenues directement dans le gymnase car les vestiaires sont pour le moment en travaux.
-        </p>
+        <p id="more-info-text"></p>
       </div>
     </div>
   </div>
