@@ -16,6 +16,104 @@ const typeEmoji = {
   "Loisir": "🎲",
 };
 
+const activites = [
+  {
+    titre: "Atelier peinture",
+    description: "Un moment de création et de détente.",
+    lieu: "Maison des associations",
+    slots: 10,
+    prix: "Gratuit",
+    date: "2025-06-10",
+    heure: "14:00",
+    organisateur_id: 1,
+    type: "Art",
+    image: "peinture.jpg"
+  },
+  {
+    titre: "Atelier peinture",
+    description: "Un moment de création et de détente.",
+    lieu: "Maison des associations",
+    slots: 10,
+    prix: "Gratuit",
+    date: "2025-06-10",
+    heure: "17:00",
+    organisateur_id: 1,
+    type: "Art",
+    image: "peinture.jpg"
+  },
+  {
+    titre: "Tournoi de foot",
+    description: "Venez participer à un tournoi entre amis.",
+    lieu: "Stade Chantrerie",
+    slots: 22,
+    prix: "2€",
+    date: "2025-06-12",
+    heure: "15:00",
+    organisateur_id: 2,
+    type: "Sport",
+    image: "foot.jpg"
+  },
+  {
+    titre: "Tournoi de foot",
+    description: "Venez participer à un tournoi entre amis.",
+    lieu: "Stade Chantrerie",
+    slots: 22,
+    prix: "2€",
+    date: "2025-06-13",
+    heure: "10:00",
+    organisateur_id: 2,
+    type: "Sport",
+    image: "foot.jpg"
+  },
+  {
+    titre: "Cours de guitare",
+    description: "Initiation à la guitare acoustique.",
+    lieu: "Salle Musique A12",
+    slots: 8,
+    prix: "5€",
+    date: "2025-06-15",
+    heure: "16:00",
+    organisateur_id: 3,
+    type: "Musique",
+    image: "guitare.jpg"
+  },
+  {
+    titre: "Atelier robotique",
+    description: "Assembler et programmer un robot LEGO.",
+    lieu: "FabLab - Polytech",
+    slots: 12,
+    prix: "10€",
+    date: "2025-06-11",
+    heure: "13:00",
+    organisateur_id: 4,
+    type: "Tech",
+    image: "robotique.jpg"
+  },
+  {
+    titre: "Atelier robotique",
+    description: "Assembler et programmer un robot LEGO.",
+    lieu: "FabLab - Polytech",
+    slots: 12,
+    prix: "10€",
+    date: "2025-06-18",
+    heure: "10:00",
+    organisateur_id: 4,
+    type: "Tech",
+    image: "robotique.jpg"
+  },
+  {
+    titre: "Cours de yoga",
+    description: "Séance de yoga pour tous niveaux.",
+    lieu: "Salle bien-être",
+    slots: 15,
+    prix: "3€",
+    date: "2025-06-09",
+    heure: "08:00",
+    organisateur_id: 5,
+    type: "Sport",
+    image: "yoga.jpg"
+  }
+];
 
 
 
@@ -45,11 +143,11 @@ const typeEmoji = {
       const dateB = new Date(b[0].date);
       return dateA - dateB;
     });
-  } else if (triCritere === "price") {
+  } else if (triCritere === "prix") {
   groupesArray.sort((a, b) => {
     // Extraire les prix en supprimant "€" ou "Gratuit"
-    const prixA = a[0].price.toLowerCase() === "gratuit" ? 0 : parseFloat(a[0].price.replace(/[^\d.]/g, "")) || 0;
-    const prixB = b[0].price.toLowerCase() === "gratuit" ? 0 : parseFloat(b[0].price.replace(/[^\d.]/g, "")) || 0;
+    const prixA = a[0].prix.toLowerCase() === "gratuit" ? 0 : parseFloat(a[0].prix.replace(/[^\d.]/g, "")) || 0;
+    const prixB = b[0].prix.toLowerCase() === "gratuit" ? 0 : parseFloat(b[0].prix.replace(/[^\d.]/g, "")) || 0;
     return prixA - prixB;
   });
 
@@ -67,7 +165,7 @@ const typeEmoji = {
     row.innerHTML = `
       <td>${emoji} ${act.titre}</td>
       <td>${act.type || ''}</td>
-      <td>${act.price || ''}</td>
+      <td>${act.prix || ''}</td>
       <td>${act.slots || ''}</td>
       <td><span class="eye-icon" data-titre="${act.titre}" data-type="${act.type}">👁️</span></td>
     `;
