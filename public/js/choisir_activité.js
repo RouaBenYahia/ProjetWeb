@@ -1,4 +1,4 @@
-const typeCouleur = {
+const typecolor = {
   "Sport": "#1E90FF",      
   "Art": "#FF69B4",        
   "Musique": "#32CD32",    
@@ -25,7 +25,7 @@ const typeImage = {
   "Loisir": "https://www.maitrecochon.fr/wp-content/uploads/2021/09/shutterstock_1670991904.jpg",
 };
 
-const activites= [
+let activites= [
   {
     titre: "Atelier peinture",
     description: "Un moment de création et de détente.",
@@ -107,11 +107,18 @@ const activites= [
     type: "Sport"}
 ];
 
+async function chargerActivites() {
+  try {
+    const active_fetch = await fetch('http://localhost:3000/api/activities');
+    if (active_fetch.ok) {
+      activites =JSON.parse(active_fetch);
+    } else {
+      console.warn("Échec du fetch activité:", active_fetch.status);
+    }
+  } catch (error) {
+    console.warn("Erreur fetch activité:", error);
+  }
 
-
- async function chargerActivites() {
-  ////const activitesjson = await fetch("http://localhost:3000/api/activities");
-  ///const activites = JSON.parse(activitesjson);
   const tbody = document.getElementById("activite-list");
   tbody.innerHTML = "";
 
@@ -141,17 +148,15 @@ const activites= [
     const prixA = a[0].prix.toLowerCase() === "gratuit" ? 0 : parseFloat(a[0].prix.replace(/[^\d.]/g, "")) || 0;
     const prixB = b[0].prix.toLowerCase() === "gratuit" ? 0 : parseFloat(b[0].prix.replace(/[^\d.]/g, "")) || 0;
     return prixA - prixB;
-  });
-
-}
+  });}
 
   groupesArray.forEach(group => {
     const act = group[0];
-    const couleur = typeCouleur[act.type] || "#000";
+    const color = typecolor[act.type] || "#000";
     const emoji = typeEmoji[act.type] || "❓";
 
     const row = document.createElement("tr");
-    row.style.borderLeft = `6px solid ${couleur}`;
+    row.style.borderLeft = `6px solid ${color}`;
     row.innerHTML = `
       <td>${emoji} ${act.titre}</td>
       <td>${act.type || ''}</td>
@@ -162,7 +167,6 @@ const activites= [
     tbody.appendChild(row);
   });
 
-  // Gérer le clic sur 👁️ pour afficher toutes les activités du groupe
   document.querySelectorAll(".eye-icon").forEach(icon => {
     icon.addEventListener("click", (e) => {
       const titre = e.target.getAttribute("data-titre");
@@ -173,34 +177,30 @@ const activites= [
   });
 }
 
+function resetFilters() {
+  document.querySelectorAll("select").forEach(select => select.selectedIndex = 0);
+  chargerActivites();
+}
 
-    function resetFilters() {
-      document.querySelectorAll("select").forEach(select => select.selectedIndex = 0);
-      chargerActivites();
-    }
-
-    window.onload = chargerActivites;
-
-    async function fetchAndShowActivities(groupedActivities) {
-    const fetchedActivities = await new Promise(resolve => {
-    setTimeout(() => resolve(groupedActivities), 300);
-    });
-    showPopup(fetchedActivities);
-  }
+async function fetchAndShowActivities(groupedActivities) {
+  const fetchedActivities = await new Promise(resolve => {
+  setTimeout(() => resolve(groupedActivities), 300);
+  });
+  showPopup(fetchedActivities);
+}
 
 
-  async function showPopup(activities) {
-  
+async function showPopup(activities) {
   const activity = activities[0]; 
   
-  const couleur = typeCouleur[activity.type] || '#000';
+  const color = typecolor[activity.type] || '#000';
   const emoji = typeEmoji[activity.type] || '❓';
 
   document.getElementById('header').classList.add('blurred');
   document.getElementById('main').classList.add('blurred');
   document.getElementById('popup-overlay').style.display = 'flex';
 
-  document.getElementById('rond').style.backgroundColor = couleur;
+  document.getElementById('rond').style.backgroundColor = color;
   document.getElementById('popup-title').textContent = `${emoji} ${activity.titre}`;
   document.getElementById('popup-image').style.backgroundImage = `url(${typeImage[activity.type] || 'https://asset-prod.france.fr/Adobe_Stock_369913603_Editorial_Use_Only_2_b21813ce36.jpeg'})`;
 
@@ -229,33 +229,32 @@ const activites= [
       <td>${act.lieu}</td>
       <td>${prenom} ${nom} </td>
       <td> <a class="link" href="#" onclick="showMoreInfo('${encodeURIComponent(act.description)}')">Voir plus</a></td>
-      <td> <button onclick="joined(this)">Rejoindre</button> </td>
-      
-    `;
+      <td> <button onclick="joined(this)">Rejoindre</button> </td> `;
     tbody.appendChild(tr);
   });
 }
 
-  function joined(boutton){
-    boutton.textContent="Rejoins ! ";
-    boutton.style.backgroundColor="#2eb137";
-  }
+function joined(boutton){
+  boutton.textContent="Rejoins !   ";
+  boutton.style.backgroundColor="#2eb137";
+}
 
-    function closePopup() {
-      document.getElementById('popup-overlay').style.display = 'none';
-      document.getElementById('header').classList.remove('blurred');
-      document.getElementById('main').classList.remove('blurred');
-    }
+function closePopup() {
+  document.getElementById('popup-overlay').style.display = 'none';
+  document.getElementById('header').classList.remove('blurred');
+  document.getElementById('main').classList.remove('blurred');
+}
 
-    function showMoreInfo(encodedDescription) {
-  // Flouter la popup principale
+function showMoreInfo(encodedDescription) {
   const description = decodeURIComponent(encodedDescription);
   document.querySelector('.popup').classList.add('blurred');
   document.getElementById('more-info-overlay').style.display = 'flex';
   document.getElementById('more-info-text').textContent = description;
-  }
+}
 
 function closeMoreInfoPopup() {
   document.getElementById('more-info-overlay').style.display = 'none';
   document.querySelector('.popup').classList.remove('blurred');
-  }
+}
+
+window.onload = chargerActivites;
