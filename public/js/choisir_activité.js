@@ -1,4 +1,4 @@
-const typeCouleur = {
+const typecolor = {
   "Sport": "#1E90FF",      
   "Art": "#FF69B4",        
   "Musique": "#32CD32",    
@@ -16,18 +16,25 @@ const typeEmoji = {
   "Loisir": "🎲",
 };
 
-const activites = [
+const typeImage = {
+  "Sport": "https://img.freepik.com/photos-gratuite/outils-sport_53876-138077.jpg?semt=ais_hybrid&w=740",
+  "Art": "https://images.rtl.fr/~c/1200v800/rtl/www/1095331-l-art-de-multiples-bienfaits.jpg",
+  "Musique": "https://media.istockphoto.com/id/894058154/fr/photo/instruments-de-musique.jpg?s=612x612&w=0&k=20&c=EgO327ZbU5BGRjLPgjtWL8R0V9obIq0Is7d6vDk_ok8=",
+  "Tech": "https://t4.ftcdn.net/jpg/03/08/69/75/360_F_308697506_9dsBYHXm9FwuW0qcEqimAEXUvzTwfzwe.jpg",
+  "Cuisine": "https://indianetzone.wordpress.com/wp-content/uploads/2020/02/maharashtrian-food-in-bengaluru.jpg?w=447&h=335",
+  "Loisir": "https://www.maitrecochon.fr/wp-content/uploads/2021/09/shutterstock_1670991904.jpg",
+};
+
+let activites= [
   {
     titre: "Atelier peinture",
     description: "Un moment de création et de détente.",
     lieu: "Maison des associations",
     slots: 10,
     prix: "Gratuit",
-    date: "2025-06-10",
-    heure: "14:00",
+    date: "2025-06-10 14:00",
     organisateur_id: 1,
-    type: "Art",
-    image: "peinture.jpg"
+    type: "Art"
   },
   {
     titre: "Atelier peinture",
@@ -35,11 +42,9 @@ const activites = [
     lieu: "Maison des associations",
     slots: 10,
     prix: "Gratuit",
-    date: "2025-06-10",
-    heure: "17:00",
+    date: "2025-06-10 17:00",
     organisateur_id: 1,
-    type: "Art",
-    image: "peinture.jpg"
+    type: "Art"
   },
   {
     titre: "Tournoi de foot",
@@ -47,11 +52,9 @@ const activites = [
     lieu: "Stade Chantrerie",
     slots: 22,
     prix: "2€",
-    date: "2025-06-12",
-    heure: "15:00",
+    date: "2025-06-12 15:00",
     organisateur_id: 2,
-    type: "Sport",
-    image: "foot.jpg"
+    type: "Sport"
   },
   {
     titre: "Tournoi de foot",
@@ -59,11 +62,9 @@ const activites = [
     lieu: "Stade Chantrerie",
     slots: 22,
     prix: "2€",
-    date: "2025-06-13",
-    heure: "10:00",
+    date: "2025-06-13 10:00",
     organisateur_id: 2,
-    type: "Sport",
-    image: "foot.jpg"
+    type: "Sport"
   },
   {
     titre: "Cours de guitare",
@@ -71,11 +72,9 @@ const activites = [
     lieu: "Salle Musique A12",
     slots: 8,
     prix: "5€",
-    date: "2025-06-15",
-    heure: "16:00",
+    date: "2025-06-15 16:00",
     organisateur_id: 3,
-    type: "Musique",
-    image: "guitare.jpg"
+    type: "Musique"
   },
   {
     titre: "Atelier robotique",
@@ -83,11 +82,9 @@ const activites = [
     lieu: "FabLab - Polytech",
     slots: 12,
     prix: "10€",
-    date: "2025-06-11",
-    heure: "13:00",
+    date: "2025-06-11 13:00",
     organisateur_id: 4,
-    type: "Tech",
-    image: "robotique.jpg"
+    type: "Tech"
   },
   {
     titre: "Atelier robotique",
@@ -95,11 +92,9 @@ const activites = [
     lieu: "FabLab - Polytech",
     slots: 12,
     prix: "10€",
-    date: "2025-06-18",
-    heure: "10:00",
+    date: "2025-06-18 10:00",
     organisateur_id: 4,
-    type: "Tech",
-    image: "robotique.jpg"
+    type: "Tech"
   },
   {
     titre: "Cours de yoga",
@@ -107,18 +102,23 @@ const activites = [
     lieu: "Salle bien-être",
     slots: 15,
     prix: "3€",
-    date: "2025-06-09",
-    heure: "08:00",
+    date: "2025-06-09 08:00 ",
     organisateur_id: 5,
-    type: "Sport",
-    image: "yoga.jpg"
-  }
+    type: "Sport"}
 ];
 
+async function chargerActivites() {
+  try {
+    const active_fetch = await fetch('http://localhost:3000/api/activities');
+    if (active_fetch.ok) {
+      activites =JSON.parse(active_fetch);
+    } else {
+      console.warn("Échec du fetch activité:", active_fetch.status);
+    }
+  } catch (error) {
+    console.warn("Erreur fetch activité:", error);
+  }
 
-
- async function chargerActivites() {
-  const activites = await fetch("http://localhost:3000/api/activities");
   const tbody = document.getElementById("activite-list");
   tbody.innerHTML = "";
 
@@ -139,29 +139,24 @@ const activites = [
     groupesArray.sort((a, b) => a[0].type.localeCompare(b[0].type));
   } else if (triCritere === "date") {
     groupesArray.sort((a, b) => {
-      const dateA = new Date(a[0].date);
-      const dateB = new Date(b[0].date);
+      const dateA = new Date(a[0].date.substring(0,10));
+      const dateB = new Date(b[0].date.substring(0,10));
       return dateA - dateB;
     });
   } else if (triCritere === "prix") {
   groupesArray.sort((a, b) => {
-    // Extraire les prix en supprimant "€" ou "Gratuit"
     const prixA = a[0].prix.toLowerCase() === "gratuit" ? 0 : parseFloat(a[0].prix.replace(/[^\d.]/g, "")) || 0;
     const prixB = b[0].prix.toLowerCase() === "gratuit" ? 0 : parseFloat(b[0].prix.replace(/[^\d.]/g, "")) || 0;
     return prixA - prixB;
-  });
+  });}
 
-}
-
-
-  // Afficher les lignes
   groupesArray.forEach(group => {
     const act = group[0];
-    const couleur = typeCouleur[act.type] || "#000";
+    const color = typecolor[act.type] || "#000";
     const emoji = typeEmoji[act.type] || "❓";
 
     const row = document.createElement("tr");
-    row.style.borderLeft = `6px solid ${couleur}`;
+    row.style.borderLeft = `6px solid ${color}`;
     row.innerHTML = `
       <td>${emoji} ${act.titre}</td>
       <td>${act.type || ''}</td>
@@ -172,7 +167,6 @@ const activites = [
     tbody.appendChild(row);
   });
 
-  // Gérer le clic sur 👁️ pour afficher toutes les activités du groupe
   document.querySelectorAll(".eye-icon").forEach(icon => {
     icon.addEventListener("click", (e) => {
       const titre = e.target.getAttribute("data-titre");
@@ -183,76 +177,84 @@ const activites = [
   });
 }
 
+function resetFilters() {
+  document.querySelectorAll("select").forEach(select => select.selectedIndex = 0);
+  chargerActivites();
+}
 
-    function resetFilters() {
-      document.querySelectorAll("select").forEach(select => select.selectedIndex = 0);
-      chargerActivites();
-    }
-
-    window.onload = chargerActivites;
-
-    async function fetchAndShowActivities(groupedActivities) {
-    const fetchedActivities = await new Promise(resolve => {
-    setTimeout(() => resolve(groupedActivities), 300);
-    });
-    showPopup(fetchedActivities);
-  }
+async function fetchAndShowActivities(groupedActivities) {
+  const fetchedActivities = await new Promise(resolve => {
+  setTimeout(() => resolve(groupedActivities), 300);
+  });
+  showPopup(fetchedActivities);
+}
 
 
-  function showPopup(activities) {
+async function showPopup(activities) {
   const activity = activities[0]; 
-
-  const couleur = typeCouleur[activity.type] || '#000';
+  
+  const color = typecolor[activity.type] || '#000';
   const emoji = typeEmoji[activity.type] || '❓';
 
   document.getElementById('header').classList.add('blurred');
   document.getElementById('main').classList.add('blurred');
   document.getElementById('popup-overlay').style.display = 'flex';
 
-  document.getElementById('rond').style.backgroundColor = couleur;
+  document.getElementById('rond').style.backgroundColor = color;
   document.getElementById('popup-title').textContent = `${emoji} ${activity.titre}`;
-  document.getElementById('popup-image').style.backgroundImage = `url(${activity.image})`;
+  document.getElementById('popup-image').style.backgroundImage = `url(${typeImage[activity.type] || 'https://asset-prod.france.fr/Adobe_Stock_369913603_Editorial_Use_Only_2_b21813ce36.jpeg'})`;
 
   const tbody = document.getElementById('popup-table-body');
   tbody.innerHTML = "";
 
-  activities.forEach(act => {
+  activities.forEach( async act  =>  {
+    let prenom = "Pierre";
+    let nom = "Pichon";
+    try {
+      const user = await fetch('http://localhost:3000/api/users/' + act.organisateur_id);
+      if (user.ok) {
+        const userData = await user.json();
+        prenom = userData.prenom || prenom;
+        nom = userData.nom || nom;
+      } else {
+        console.warn("Échec du fetch user:", user.status);
+      }
+    } catch (error) {
+      console.warn("Erreur fetch user:", error);
+    }
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${act.date}</td>
-      <td>${act.heure}</td>
+      <td>${act.date.substring(0,10)}</td>
+      <td>${act.date.substring(11,16)}</td>
       <td>${act.lieu}</td>
-      <td>${act.organisateur_id}</td>
+      <td>${prenom} ${nom} </td>
       <td> <a class="link" href="#" onclick="showMoreInfo('${encodeURIComponent(act.description)}')">Voir plus</a></td>
-      <td> <button id="btn" onclick="joined()">Rejoindre</button> </td>
-      
-    `;
+      <td> <button onclick="joined(this)">Rejoindre</button> </td> `;
     tbody.appendChild(tr);
   });
 }
 
-  function joined(){
-    console.log("salut chef !");
-    const bouton = document.getElementById("btn");
-    bouton.textContent="Rejoins ! ";
-    bouton.style.backgroundColor="#2eb137";
-  }
+function joined(boutton){
+  boutton.textContent="Rejoins !   ";
+  boutton.style.backgroundColor="#2eb137";
+}
 
-    function closePopup() {
-      document.getElementById('popup-overlay').style.display = 'none';
-      document.getElementById('header').classList.remove('blurred');
-      document.getElementById('main').classList.remove('blurred');
-    }
+function closePopup() {
+  document.getElementById('popup-overlay').style.display = 'none';
+  document.getElementById('header').classList.remove('blurred');
+  document.getElementById('main').classList.remove('blurred');
+}
 
-    function showMoreInfo(encodedDescription) {
-  // Flouter la popup principale
+function showMoreInfo(encodedDescription) {
   const description = decodeURIComponent(encodedDescription);
   document.querySelector('.popup').classList.add('blurred');
   document.getElementById('more-info-overlay').style.display = 'flex';
   document.getElementById('more-info-text').textContent = description;
-  }
+}
 
 function closeMoreInfoPopup() {
   document.getElementById('more-info-overlay').style.display = 'none';
   document.querySelector('.popup').classList.remove('blurred');
-  }
+}
+
+window.onload = chargerActivites;

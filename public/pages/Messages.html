@@ -16,7 +16,7 @@
         <section>
            <nav>
             <a href ="Acceuil.html">Acceuil</a>
-            <a href ="Messages.html">Mes chats</a>
+            <a href ="Messages.html" style="text-decoration: underline;">Mes chats</a>
             <a href ="choisir_activité.html">choisir une activité</a>
             <a href ="créer_activité.html">créer une activité</a>
            </nav>
@@ -39,23 +39,13 @@
         <button class="btn-fleche" onclick="changeActivity('Pic-nic')">Pic-nic <span class="fleche">❯</span></button>
         <button class="btn-fleche" onclick="changeActivity('Badminton')">Badminton <span class="fleche">❯</span> </button>
       </div>
-      <br>
-      <label for="filtre">Filtrer les chats par types d’activités .</label>
-      <br> <br>
-        <select id="filtre" class="filtre_activité">
-        <option value=""></option>
-        <option value="type">&#160;Types</option>
-        <option value="alpha">&#160;Alphabétique</option>
-        </select>
     </div>
-    <br>
-    <h4><a href="#" onclick= "reset()">Effacer la recherche</a></h4>
     </li>
     <li>
     <div class="chat-container">
       <div class="chat-header" id="chat-title">Athlétisme</div>
       <div class="messages" id="messages">
-        <!-- Messages dynamiques -->
+      
       </div>
       <div class="input-area">
         <input type="text" id="message-input" placeholder="Tapez votre message ici..." />
