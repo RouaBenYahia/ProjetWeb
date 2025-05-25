@@ -16,6 +16,15 @@ const typeEmoji = {
   "Loisir": "🎲",
 };
 
+const typeImage = {
+  "Sport": "https://img.freepik.com/photos-gratuite/outils-sport_53876-138077.jpg?semt=ais_hybrid&w=740",
+  "Art": "https://images.rtl.fr/~c/1200v800/rtl/www/1095331-l-art-de-multiples-bienfaits.jpg",
+  "Musique": "https://media.istockphoto.com/id/894058154/fr/photo/instruments-de-musique.jpg?s=612x612&w=0&k=20&c=EgO327ZbU5BGRjLPgjtWL8R0V9obIq0Is7d6vDk_ok8=",
+  "Tech": "https://t4.ftcdn.net/jpg/03/08/69/75/360_F_308697506_9dsBYHXm9FwuW0qcEqimAEXUvzTwfzwe.jpg",
+  "Cuisine": "https://indianetzone.wordpress.com/wp-content/uploads/2020/02/maharashtrian-food-in-bengaluru.jpg?w=447&h=335",
+  "Loisir": "https://www.maitrecochon.fr/wp-content/uploads/2021/09/shutterstock_1670991904.jpg",
+};
+
 const activites= [
   {
     titre: "Atelier peinture",
@@ -25,8 +34,7 @@ const activites= [
     prix: "Gratuit",
     date: "2025-06-10 14:00",
     organisateur_id: 1,
-    type: "Art",
-    image: "peinture.jpg"
+    type: "Art"
   },
   {
     titre: "Atelier peinture",
@@ -36,8 +44,7 @@ const activites= [
     prix: "Gratuit",
     date: "2025-06-10 17:00",
     organisateur_id: 1,
-    type: "Art",
-    image: "peinture.jpg"
+    type: "Art"
   },
   {
     titre: "Tournoi de foot",
@@ -47,8 +54,7 @@ const activites= [
     prix: "2€",
     date: "2025-06-12 15:00",
     organisateur_id: 2,
-    type: "Sport",
-    image: "foot.jpg"
+    type: "Sport"
   },
   {
     titre: "Tournoi de foot",
@@ -58,8 +64,7 @@ const activites= [
     prix: "2€",
     date: "2025-06-13 10:00",
     organisateur_id: 2,
-    type: "Sport",
-    image: "foot.jpg"
+    type: "Sport"
   },
   {
     titre: "Cours de guitare",
@@ -69,8 +74,7 @@ const activites= [
     prix: "5€",
     date: "2025-06-15 16:00",
     organisateur_id: 3,
-    type: "Musique",
-    image: "guitare.jpg"
+    type: "Musique"
   },
   {
     titre: "Atelier robotique",
@@ -80,8 +84,7 @@ const activites= [
     prix: "10€",
     date: "2025-06-11 13:00",
     organisateur_id: 4,
-    type: "Tech",
-    image: "robotique.jpg"
+    type: "Tech"
   },
   {
     titre: "Atelier robotique",
@@ -91,8 +94,7 @@ const activites= [
     prix: "10€",
     date: "2025-06-18 10:00",
     organisateur_id: 4,
-    type: "Tech",
-    image: "robotique.jpg"
+    type: "Tech"
   },
   {
     titre: "Cours de yoga",
@@ -102,9 +104,7 @@ const activites= [
     prix: "3€",
     date: "2025-06-09 08:00 ",
     organisateur_id: 5,
-    type: "Sport",
-    image: "https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-    }
+    type: "Sport"}
 ];
 
 
@@ -202,24 +202,34 @@ const activites= [
 
   document.getElementById('rond').style.backgroundColor = couleur;
   document.getElementById('popup-title').textContent = `${emoji} ${activity.titre}`;
-  document.getElementById('popup-image').style.backgroundImage = `url(${activity.image})`;
+  document.getElementById('popup-image').style.backgroundImage = `url(${typeImage[activity.type] || 'https://asset-prod.france.fr/Adobe_Stock_369913603_Editorial_Use_Only_2_b21813ce36.jpeg'})`;
 
   const tbody = document.getElementById('popup-table-body');
   tbody.innerHTML = "";
 
   activities.forEach( async act  =>  {
-    const user = await fetch('http://localhost:3000/api/users/'+act.organisateur_id);
-    console.log("test 1");
-    const user1= user.json();
-    console.log(user1);
+    let prenom = "Pierre";
+    let nom = "Pichon";
+    try {
+      const user = await fetch('http://localhost:3000/api/users/' + act.organisateur_id);
+      if (user.ok) {
+        const userData = await user.json();
+        prenom = userData.prenom || prenom;
+        nom = userData.nom || nom;
+      } else {
+        console.warn("Échec du fetch user:", user.status);
+      }
+    } catch (error) {
+      console.warn("Erreur fetch user:", error);
+    }
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${act.date.substring(0,10)}</td>
       <td>${act.date.substring(11,16)}</td>
       <td>${act.lieu}</td>
-      <td>${user1.prenom} ${user.nom} </td>
+      <td>${prenom} ${nom} </td>
       <td> <a class="link" href="#" onclick="showMoreInfo('${encodeURIComponent(act.description)}')">Voir plus</a></td>
-      <td> <button id="btn" onclick="joined(this)">Rejoindre</button> </td>
+      <td> <button onclick="joined(this)">Rejoindre</button> </td>
       
     `;
     tbody.appendChild(tr);
